@@ -1,0 +1,55 @@
+<?php
+
+namespace App\View\Composers;
+
+use App\Models\Category;
+use App\Models\Location;
+use App\Models\Setting;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\View\View;
+use Throwable;
+
+class SiteComposer
+{
+    protected static ?Collection $categories = null;
+
+    protected static ?Collection $locations = null;
+
+    public function compose(View $view): void
+    {
+        $view->with('site', Setting::allAsArray());
+        $view->with('navCategories', $this->categories());
+        $view->with('footerLocations', $this->locations());
+    }
+
+    protected function categories(): Collection
+    {
+        if (static::$categories !== null) {
+            return static::$categories;
+        }
+
+        try {
+            return static::$categories = Schema::hasTable('categories')
+                ? Category::query()->ordered()->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])->get()
+                : collect();
+        } catch (Throwable) {
+            return static::$categories = collect();
+        }
+    }
+
+    protected function locations(): Collection
+    {
+        if (static::$locations !== null) {
+            return static::$locations;
+        }
+
+        try {
+            return static::$locations = Schema::hasTable('locations')
+                ? Location::query()->ordered()->get()
+                : collect();
+        } catch (Throwable) {
+            return static::$locations = collect();
+        }
+    }
+}

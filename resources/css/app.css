@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+@import './kitab.css';
+@import './quran.css';
+@import './jawa.css';
+
+@source '../views';
+@source '../js';
+
+/* Tampilan HP & tablet. Harus sama dengan `hp` di resources/js/app.js. */
+@custom-variant hp {
+    @media (max-width: 1023px), (pointer: coarse) {
+        @slot;
+    }
+}
+
+/* Kebalikannya: laptop & komputer. */
+@custom-variant laptop {
+    @media (min-width: 1024px) and (not (pointer: coarse)) {
+        @slot;
+    }
+}
+
+@theme {
+    /* Semua font ini bisa diganti pengurus di panel admin (App\Support\Huruf). */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Philosopher', ui-serif, Georgia, serif;
+    --font-arab: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+    --font-hias: 'Ms Madi';
+
+    --color-krem: #FAF7F0;
+    --color-pasir: #F3EBD7;
+    --color-pasir-tua: #E3D6B5;
+    --color-hijau: #0F5132;
+    --color-hijau-tua: #0B3D2C;
+    --color-hijau-muda: #164A37;
+    --color-mint: #E7F0EA;
+    --color-emas: #C9A227;
+    --color-emas-muda: #E9CF7A;
+    --color-emas-tua: #6E5410;
+    --color-tinta: #1C2A24;
+    --color-abu: #55625C;
+    --color-abu-muda: #C9D6CF;
+    --color-garis: #E6E0D2;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    a,
+    button {
+        @apply transition-colors;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-emas);
+        outline-offset: 2px;
+    }
+}
+
+/* Satu halaman PDF di pembaca. --zoom diatur lewat tombol +/− atau cubitan. */
+.pdf-hal {
+    width: calc(min(100%, 56rem) * var(--zoom, 1));
+    margin: 0 auto 8px;
+    background: white;
+}
+
+.pdf-hal canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Judul. Font & ketebalannya diatur pengurus (App\Support\Huruf). */
+@utility font-judul {
+    font-family: var(--font-serif);
+    font-weight: var(--tebal-judul, 700);
+}
+
+@utility arab {
+    font-family: var(--font-arab);
+    direction: rtl;
+    text-align: right;
+    line-height: 2;
+}
+
+@utility pola-bintang {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' fill='none' stroke='%23C9A227' stroke-width='0.35'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3Crect x='30' y='30' width='40' height='40'/%3E%3Crect x='30' y='30' width='40' height='40' transform='rotate(45 50 50)'/%3E%3Crect x='40' y='40' width='20' height='20'/%3E%3Crect x='40' y='40' width='20' height='20' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+}
+
+/* ---------- Beranda HP: foto Sang Sakaguru memenuhi layar ---------- */
+.sakaguru-hp {
+    --tinggi: max(26rem, 100svh - 4.3125rem - 4.0625rem - env(safe-area-inset-bottom)); /* layar − kepala − menu bawah */
+    position: relative;
+    display: block;
+    height: var(--tinggi);
+    overflow: hidden;
+}
+
+/* Garis fokus di sekeliling foto tampak seperti bingkai. */
+.sakaguru-hp:focus-visible {
+    outline: none;
+}
+
+.sakaguru-foto {
+    width: 100%;
+    height: 90%;
+    object-fit: cover;
+    object-position: 50% 0;
+}
+
+/* Tulisan tangan di dada beliau. */
+.sakaguru-hias {
+    color: #37c8c8;
+    font-family: var(--font-hias), cursive;
+    font-size: clamp(1.75rem, 8.8vw, 3.5rem);
+    line-height: 1.2;
+    filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.55));
+}
+
+img.sakaguru-hias {
+    width: min(66vw, 27rem, 59svh);
+    height: auto;
+}
+
+/* Foto melebur ke warna hijau di bawahnya, tempat nama beliau. */
+.sakaguru-hp::after {
+    content: '';
+    position: absolute;
+    inset: 36% 0 -1px;
+    background: linear-gradient(to top, var(--color-hijau-tua) 17%, rgb(11 61 44 / 0.9) 29%, rgb(11 61 44 / 0.62) 40%, rgb(11 61 44 / 0.2) 58%, transparent 78%);
+}
+
+.sakaguru-nama {
+    position: absolute;
+    inset: auto 0 clamp(1.5rem, 5.6svh, 3rem);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.25rem;
+    text-align: center;
+}
+
+.sakaguru-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-emas-muda);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.sakaguru-label::before,
+.sakaguru-label::after {
+    content: '';
+    width: 2.25rem;
+    height: 1px;
+    background: linear-gradient(to left, var(--color-emas), transparent);
+}
+
+.sakaguru-label::after {
+    transform: scaleX(-1);
+}

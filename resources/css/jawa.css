@@ -1,0 +1,186 @@
+/*
+ * Nuansa Islam Jawa: batik kawung, tepian tumpal, dan lisplang banyu tetes.
+ * Semua motif berupa "mask", jadi warnanya mengikuti warna tulisan (currentColor).
+ */
+:root {
+    --motif-kawung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cellipse cx='13' cy='13' rx='15.4' ry='7.4' transform='rotate(45 13 13)'/%3E%3Cellipse cx='39' cy='13' rx='15.4' ry='7.4' transform='rotate(-45 39 13)'/%3E%3Cellipse cx='13' cy='39' rx='15.4' ry='7.4' transform='rotate(-45 13 39)'/%3E%3Cellipse cx='39' cy='39' rx='15.4' ry='7.4' transform='rotate(45 39 39)'/%3E%3Cg fill='%23000' stroke='none'%3E%3Ccircle cx='10' cy='10' r='1.3'/%3E%3Ccircle cx='16' cy='16' r='1.3'/%3E%3Ccircle cx='42' cy='10' r='1.3'/%3E%3Ccircle cx='36' cy='16' r='1.3'/%3E%3Ccircle cx='10' cy='42' r='1.3'/%3E%3Ccircle cx='16' cy='36' r='1.3'/%3E%3Ccircle cx='36' cy='36' r='1.3'/%3E%3Ccircle cx='42' cy='42' r='1.3'/%3E%3Ccircle cx='26' cy='0' r='1.7'/%3E%3Ccircle cx='26' cy='52' r='1.7'/%3E%3Ccircle cx='0' cy='26' r='1.7'/%3E%3Ccircle cx='52' cy='26' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+    --motif-tumpal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='26'%3E%3Cpath d='M0 24.5h30V26H0z'/%3E%3Cpath d='M1 24 15 3l14 21' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m15 10 6 9.5q-6 3-12 0z'/%3E%3Ccircle cx='0' cy='10' r='2.2'/%3E%3Ccircle cx='30' cy='10' r='2.2'/%3E%3Ccircle cx='0' cy='3.5' r='1.2'/%3E%3Ccircle cx='30' cy='3.5' r='1.2'/%3E%3C/svg%3E");
+    --motif-tetes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 0h16v1.2H0zM1 1h14c-2 4-5 3.500-7 8.500C6 4.500 3 5 1 1z'/%3E%3C/svg%3E");
+}
+
+/* Latar batik kawung di belakang isi. Atur dengan --batik (warna) dan --batik-kuat. */
+.batik {
+    position: relative;
+    isolation: isolate;
+}
+
+.batik::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--batik, var(--color-emas));
+    opacity: var(--batik-kuat, 0.13);
+    mask: var(--motif-kawung) 50% 0 / 52px 52px;
+    pointer-events: none;
+}
+
+/* Kawung hanya di pojok kanan atas kartu. */
+.batik-pojok {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.batik-pojok::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+    width: 6.5rem;
+    height: 6.5rem;
+    border-bottom-left-radius: 100%;
+    background: var(--color-emas);
+    opacity: 0.3;
+    mask: var(--motif-kawung) 100% 0 / 42px 42px;
+    pointer-events: none;
+}
+
+/* Pinggiran tumpal, seperti tepi kain sarung. */
+.lis-tumpal {
+    height: 26px;
+    background: currentColor;
+    mask: var(--motif-tumpal) 50% 100% / 30px 26px repeat-x;
+}
+
+/* Lisplang "banyu tetes" di bawah kepala halaman, seperti tepi atap joglo. */
+.lis-tetes::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 10px;
+    background: var(--color-emas);
+    mask: var(--motif-tetes) 50% 0 / 16px 10px repeat-x;
+    pointer-events: none;
+}
+
+/* Banner event otomatis (16 : 9), bila pengurus belum mengunggah gambar. Isinya mengikuti lebar banner (cqw). */
+.banner-event {
+    --batik-kuat: 0.2;
+    container-type: inline-size;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #186047, var(--color-hijau-tua) 72%);
+    color: var(--color-krem);
+}
+
+.banner-event-isi {
+    position: absolute;
+    inset: 3cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6cqw;
+    border: max(1px, 0.25cqw) solid rgb(201 162 39 / 0.75);
+    outline: 1px solid rgb(201 162 39 / 0.4);
+    outline-offset: -1.2cqw;
+    text-align: center;
+}
+
+.banner-event-isi img {
+    height: 8cqw;
+    width: auto;
+    filter: drop-shadow(0 0 0.8cqw rgb(255 255 255 / 0.45));
+}
+
+.banner-event-majelis {
+    margin-top: 1.6cqw;
+    font-size: 2.3cqw;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.banner-event-nama {
+    margin: 2cqw 0 2.6cqw;
+    color: var(--color-emas-muda);
+    font-size: 6.4cqw;
+    line-height: 1.12;
+    text-wrap: balance;
+    text-shadow: 0 0.4cqw 1.4cqw rgb(0 0 0 / 0.45);
+}
+
+.banner-event-nama.panjang {
+    font-size: 4.6cqw;
+}
+
+.banner-event-tanggal {
+    padding: 0.9cqw 2.6cqw;
+    border-radius: 99px;
+    background: var(--color-emas);
+    color: var(--color-tinta);
+    font-size: 2.9cqw;
+    font-weight: 700;
+}
+
+/* Beranda laptop: foto Sang Sakaguru penuh sampai tepi kanan, melebur halus ke latar hijau di kirinya. */
+.potret-latar {
+    --tinggi: clamp(38rem, 100svh - 4.3125rem, 46rem);
+}
+
+/* Batik dari sisi hijau sampai menjelang beliau, lalu memudar habis. Letaknya mengikuti foto (80% lebar layar). */
+.potret-latar::before {
+    mask: var(--motif-kawung) 50% 0 / 52px 52px, linear-gradient(to right, #000 calc(80% - var(--tinggi) * 0.6), transparent calc(80% - var(--tinggi) * 0.34));
+    mask-composite: intersect;
+}
+
+.potret-tinggi {
+    min-height: var(--tinggi);
+}
+
+/* Beliau berada di 80% lebar layar. Lebarnya seukuran foto (2 : 1) supaya tidak terpotong. */
+.potret {
+    --lebar: clamp(41vw, var(--tinggi) * 2, 100vw);
+    position: absolute;
+    z-index: -2; /* di bawah batik */
+    inset: 0 auto 0 calc(80% - var(--lebar) / 2);
+    width: var(--lebar);
+}
+
+.potret-foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 49% 0;
+    mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.02) 4%, rgb(0 0 0 / 0.07) 8%, rgb(0 0 0 / 0.15) 12%, rgb(0 0 0 / 0.27) 16%, rgb(0 0 0 / 0.41) 20%, rgb(0 0 0 / 0.56) 24%, rgb(0 0 0 / 0.71) 28%, rgb(0 0 0 / 0.84) 32%, rgb(0 0 0 / 0.94) 36%, #000 41%);
+}
+
+/* Lebar blok tulisan mengikuti besar huruf nama, sehingga dua garis putih yang mengapitnya sepanjang nama beliau. */
+.potret-teks {
+    --huruf: clamp(2.5rem, 4.1vw, 3.5rem);
+    width: calc(var(--huruf) * 10.4);
+}
+
+.potret-nama,
+.potret-kalimat {
+    margin-right: -3rem; /* kelonggaran agar tidak mudah turun baris */
+}
+
+.potret-kalimat {
+    font-size: max(1rem, var(--huruf) * 0.36);
+}
+
+.potret-nama {
+    font-size: var(--huruf);
+    text-shadow: 0 2px 2px rgb(0 0 0 / 0.45), 0 5px 10px rgb(0 0 0 / 0.5), 0 14px 34px rgb(0 0 0 / 0.55);
+}
+
+/* Beranda HP: foto Sang Sakaguru dibiarkan polos, tanpa hiasan di atasnya. */
+@media (max-width: 1023px), (pointer: coarse) {
+    body:has(.sakaguru-hp) .lis-tetes::after {
+        display: none;
+    }
+}

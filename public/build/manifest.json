@@ -1,0 +1,54 @@
+{
+  "_kitab-Bz4gHwgF.js": {
+    "file": "assets/kitab-Bz4gHwgF.js",
+    "name": "kitab"
+  },
+  "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-rsCePomN.js",
+    "src": "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DyfO0cHP.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/fonts/lpmq-isep-misbah.woff2": {
+    "file": "assets/lpmq-isep-misbah-CniDlX8H.woff2",
+    "src": "resources/fonts/lpmq-isep-misbah.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-mEV_IuOL.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/mushaf.js",
+      "resources/js/pdf.js"
+    ]
+  },
+  "resources/js/mushaf.js": {
+    "file": "assets/mushaf-Do0HNTVt.js",
+    "name": "mushaf",
+    "src": "resources/js/mushaf.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_kitab-Bz4gHwgF.js"
+    ]
+  },
+  "resources/js/pdf.js": {
+    "file": "assets/pdf-B-IcRIA2.js",
+    "name": "pdf",
+    "src": "resources/js/pdf.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_kitab-Bz4gHwgF.js"
+    ],
+    "assets": [
+      "assets/pdf.worker.min-rsCePomN.js"
+    ]
+  }
+}

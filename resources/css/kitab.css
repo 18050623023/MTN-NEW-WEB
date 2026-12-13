@@ -1,0 +1,244 @@
+/*
+ * Tampilan kitab untuk membaca PDF di laptop/komputer.
+ * Ukuran halaman (--pw × --ph) dihitung oleh resources/js/kitab.js.
+ */
+.kitab-meja {
+    display: flex;
+    overflow: hidden;
+    padding: 36px 112px;
+    background: radial-gradient(ellipse at 50% 30%, #1d6049, var(--color-hijau-tua) 55%, #06271b);
+}
+
+.kitab-meja.penuh {
+    padding-block: 24px;
+}
+
+.kitab-meja.perbesar {
+    overflow: scroll;
+}
+
+.kitab {
+    --pw: 380px;
+    --ph: 540px;
+    --tebal-kiri: 6px;
+    --tebal-kanan: 6px;
+    position: relative;
+    flex: none;
+    margin: auto;
+    width: calc(var(--pw) * 2);
+    height: var(--ph);
+    perspective: calc(var(--pw) * 10);
+    cursor: pointer;
+    transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+/* Kitab tertutup hanya memakai sisi kiri, jadi digeser ke tengah meja. */
+.kitab[data-tutup] {
+    transform: translateX(calc(var(--pw) / 2));
+    cursor: default;
+}
+
+/* Papan sampul kulit di balik kertas. */
+.kitab-papan {
+    position: absolute;
+    inset: -12px -20px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #6b1f19, #4a120e 49%, #2f0a08 50%, #4a120e 51%, #6b1f19);
+    box-shadow: 0 30px 60px -12px rgb(0 0 0 / 0.6), 0 6px 14px rgb(0 0 0 / 0.35), inset 0 0 0 2px rgb(201 162 39 / 0.45);
+    transition: right 0.3s ease 0.6s;
+}
+
+.kitab[data-tutup] .kitab-papan {
+    right: var(--pw);
+    transition: none;
+}
+
+.kitab-sisi {
+    position: absolute;
+    top: 0;
+    width: var(--pw);
+    height: 100%;
+    background: #fbf6e6;
+}
+
+.kitab-sisi.kiri {
+    left: 0;
+}
+
+.kitab-sisi.kanan {
+    left: var(--pw);
+}
+
+.kitab-sisi:empty {
+    display: none;
+}
+
+/* Tumpukan tepi kertas. */
+.kitab-sisi::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    transition: width 0.4s;
+    background: repeating-linear-gradient(to right, #f2e9d2 0 1px, #cdc09c 1px 2px);
+}
+
+.kitab-sisi.kiri::before {
+    right: 100%;
+    width: var(--tebal-kiri);
+    border-radius: 3px 0 0 3px;
+}
+
+.kitab-sisi.kanan::before {
+    left: 100%;
+    width: var(--tebal-kanan);
+    border-radius: 0 3px 3px 0;
+}
+
+/* Lekuk kertas ke arah jilidan. */
+.kitab-sisi::after,
+.kitab-muka::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.kitab .kiri::after {
+    background: linear-gradient(to left, rgb(40 25 5 / 0.42), rgb(40 25 5 / 0.12) 4%, transparent 13%);
+}
+
+.kitab .kanan::after {
+    background: linear-gradient(to right, rgb(40 25 5 / 0.42), rgb(40 25 5 / 0.12) 4%, transparent 13%);
+}
+
+.kitab-hal {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: white;
+    container-type: size;
+}
+
+.kitab-hal canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Tempat tersembunyi seukuran satu halaman, untuk mengukur tulisan. */
+.kitab-ukur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--pw);
+    height: 100%;
+    visibility: hidden;
+    pointer-events: none;
+    container-type: size;
+}
+
+/* Lembar yang sedang dibalik, berporos di jilidan. */
+.kitab-lembar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: var(--pw);
+    height: 100%;
+    transform-origin: right center;
+    transform-style: preserve-3d;
+}
+
+.kitab-muka {
+    position: absolute;
+    inset: 0;
+    background: #fbf6e6;
+    backface-visibility: hidden;
+}
+
+.kitab-muka.balik {
+    transform: rotateY(180deg);
+}
+
+.kitab-bayang {
+    position: absolute;
+    inset: 0;
+    background: rgb(20 12 0 / 0.55);
+    opacity: 0;
+}
+
+/* Saat sampul dibuka, sisi dalamnya juga berlapis kulit. */
+.kitab-lembar.keras .balik::before {
+    content: '';
+    position: absolute;
+    inset: -12px -20px -12px 0;
+    border-radius: 0 10px 10px 0;
+    background: #5a1813;
+}
+
+/* ---------- Sampul, halaman judul, dan halaman penutup ---------- */
+.kitab-sampul {
+    inset: -12px 0 -12px -20px;
+    border-radius: 10px 3px 3px 10px;
+    background: radial-gradient(ellipse at 40% 30%, #8a2c22, #5a1813 60%, #3d0e0a);
+    color: var(--color-emas-muda);
+}
+
+.kitab-sampul::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 7%;
+    background: linear-gradient(to left, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.1) 70%, rgb(255 255 255 / 0.12) 85%, transparent);
+}
+
+.kitab-kertas {
+    background: radial-gradient(ellipse at 50% 40%, #fffbee, #f3e8cb);
+    color: var(--color-hijau-tua);
+}
+
+.kitab-bingkai {
+    position: absolute;
+    inset: 5cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8cqw 5cqw;
+    border: 1.2cqw double var(--color-emas);
+    border-radius: 1cqw;
+    text-align: center;
+}
+
+.kitab-sampul .kitab-bingkai {
+    inset: 6cqw 10cqw 6cqw 6cqw;
+}
+
+.kitab-hiasan {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 70cqw;
+    height: 70cqw;
+    background-size: contain;
+    opacity: 0.5;
+}
+
+.kitab-nama {
+    position: relative;
+    font-family: var(--font-serif);
+    font-size: 9cqw;
+    font-weight: var(--tebal-judul, 700);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.kitab-kecil {
+    position: relative;
+    font-size: max(11px, 3cqw);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
