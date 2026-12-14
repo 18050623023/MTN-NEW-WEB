@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import { balikLembar, hp, layarPenuh, simpan } from './bersama.js';
 import './quran.js';
+import './reminder.js';
 
 window.Alpine = Alpine;
 
@@ -354,25 +355,22 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
-    /* Tombol bagikan (Web Share API, cadangan: salin tautan). */
-    Alpine.data('share', (title = document.title, url = location.href) => ({
-        copied: false,
-        async run() {
-            if (navigator.share) {
-                try {
-                    await navigator.share({ title, url });
-                } catch {
-                    /* dibatalkan */
-                }
-                return;
+    /* Reminder Dzikir Pagi & Petang */
+    Alpine.data('reminder', () => ({
+        enabled: window.dzikurReminder?.enabled ?? false,
+        
+        async init() {
+            // Request notifikasi permission saat init
+            if (this.enabled) {
+                await window.dzikurReminder?.requestPermission();
             }
-            try {
-                await navigator.clipboard.writeText(url);
-                this.copied = true;
-                setTimeout(() => (this.copied = false), 2000);
-            } catch {
-                window.prompt('Salin tautan ini:', url);
-            }
+        },
+        
+        async toggle() {
+            const permitted = await window.dzikurReminder?.requestPermission();
+            if (!permitted && !this.enabled) return;
+            
+            this.enabled = window.dzikurReminder?.toggle() ?? false;
         },
     }));
 });

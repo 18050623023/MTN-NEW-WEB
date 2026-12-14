@@ -64,7 +64,26 @@
         </div>
     </section>
 
-    <div x-data="counter({{ $amalan->target() }})">
+    <div x-data="counter({{ $amalan->target() }})" class="space-y-6">
+        {{-- Reminder Dzikir Pagi & Petang --}}
+        @php
+            $isScheduled = in_array($amalan->hijri_month ?? null, [1, 2, 3]) || str_contains(strtolower($amalan->title), 'pagi') || str_contains(strtolower($amalan->title), 'petang');
+        @endphp
+        @if ($isScheduled)
+        <div x-data="reminder()" class="mx-auto max-w-6xl px-4 md:px-8">
+            <div class="rounded-2xl border-2 border-hijau bg-mint/20 p-5 md:p-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex flex-col gap-2">
+                        <span class="font-semibold text-hijau">⏰ Aktifkan Reminder Dzikir</span>
+                        <p class="text-sm text-[#3B4A43]">Dapatkan notifikasi saat waktu dzikir pagi (05:00-06:00) dan petang (15:30-16:00)</p>
+                    </div>
+                    <button type="button" x-on:click="toggle()" :class="enabled ? 'bg-hijau text-white' : 'bg-white text-hijau border border-hijau'" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition">
+                        <span x-text="enabled ? 'Aktif' : 'Aktifkan'"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        @endif
         @if ($kitab)
             @if ($amalan->intro || $audio)
                 <div class="mx-auto flex max-w-6xl flex-col gap-3.5 px-4 pb-5 md:px-8">@include('partials.amalan-pengantar')</div>
