@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\DzikurKalenderController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InstallController;
@@ -25,6 +26,7 @@ Route::get('/live/{live?}', [LiveController::class, 'index'])->whereNumber('live
 Route::get('/quran', [QuranController::class, 'index'])->name('quran');
 Route::get('/quran/{nomor}', [QuranController::class, 'surat'])->whereNumber('nomor')->name('quran.surat');
 Route::get('/baca-pdf/{slug}', PdfController::class)->name('pdf');
+Route::get('/{amalan}/kalender', DzikurKalenderController::class)->name('dzikir.kalender');
 Route::get('/install', InstallController::class)->name('install');
 
 /*

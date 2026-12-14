@@ -357,20 +357,79 @@ document.addEventListener('alpine:init', () => {
 
     /* Reminder Dzikir Pagi & Petang */
     Alpine.data('reminder', () => ({
-        enabled: window.dzikurReminder?.enabled ?? false,
+        enabled: localStorage.getItem('mtn_reminder_enabled') === 'true',
+        schedules: [
+            { name: 'Pagi', start: 5, startMin: 0, end: 6, endMin: 0 },
+            { name: 'Petang', start: 15, startMin: 30, end: 16, endMin: 0 },
+        ],
+        checkInterval: null,
         
         async init() {
-            // Request notifikasi permission saat init
+            console.log('Reminder init, enabled:', this.enabled);
             if (this.enabled) {
-                await window.dzikurReminder?.requestPermission();
+                this.start();
+            }
+        },
+        
+        start() {
+            if (this.checkInterval) return;
+            console.log('Reminder started');
+            this.checkInterval = setInterval(() => this.check(), 60000);
+            this.check();
+        },
+        
+        stop() {
+            if (this.checkInterval) {
+                clearInterval(this.checkInterval);
+                this.checkInterval = null;
+            }
+            console.log('Reminder stopped');
+        },
+        
+        check() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            
+            for (const schedule of this.schedules) {
+                const startTime = schedule.start * 60 + schedule.startMin;
+                const endTime = schedule.end * 60 + schedule.endMin;
+                const currentTime = hours * 60 + minutes;
+                
+                if (currentTime >= startTime && currentTime < endTime) {
+                    this.notify(schedule);
+                }
+            }
+        },
+        
+        notify(schedule) {
+            console.log('Notify:', schedule.name);
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(`Saatnya Dzikir ${schedule.name}`, {
+                    body: `Waktu dzikir ${schedule.name} telah tiba. Mari amalkan dengan khusyu'`,
+                    icon: '/images/logo.webp',
+                    tag: `dzikir-${schedule.name}`,
+                    requireInteraction: true,
+                });
+            }
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 200]);
             }
         },
         
         async toggle() {
-            const permitted = await window.dzikurReminder?.requestPermission();
-            if (!permitted && !this.enabled) return;
+            console.log('Toggle called, enabled before:', this.enabled);
             
-            this.enabled = window.dzikurReminder?.toggle() ?? false;
+            this.enabled = !this.enabled;
+            localStorage.setItem('mtn_reminder_enabled', this.enabled);
+            console.log('Toggle enabled after:', this.enabled);
+            
+            if (this.enabled) {
+                this.start();
+            } else {
+                this.stop();
+            }
         },
     }));
 });

@@ -15,7 +15,7 @@
 @endphp
 
 @section('content')
-<div x-data="reader(@js($dua))" x-init="$store.saved.visit(@js($payload))">
+    <div x-data="reader(@js($dua))" x-init="$store.saved.visit(@js($payload))">
 
     {{-- Judul & alat baca --}}
     <section @class(['mx-auto flex max-w-6xl flex-col gap-3.5 px-4 pb-5 pt-6 md:px-8 md:pt-9', 'laptop:grid laptop:grid-cols-[1fr_auto] laptop:gap-x-6 laptop:gap-y-1 laptop:pb-4 laptop:pt-5' => $pdf])>
@@ -64,26 +64,79 @@
         </div>
     </section>
 
-    <div x-data="counter({{ $amalan->target() }})" class="space-y-6">
-        {{-- Reminder Dzikir Pagi & Petang --}}
-        @php
-            $isScheduled = in_array($amalan->hijri_month ?? null, [1, 2, 3]) || str_contains(strtolower($amalan->title), 'pagi') || str_contains(strtolower($amalan->title), 'petang');
-        @endphp
-        @if ($isScheduled)
-        <div x-data="reminder()" class="mx-auto max-w-6xl px-4 md:px-8">
-            <div class="rounded-2xl border-2 border-hijau bg-mint/20 p-5 md:p-6">
-                <div class="flex items-start justify-between gap-4">
-                    <div class="flex flex-col gap-2">
-                        <span class="font-semibold text-hijau">⏰ Aktifkan Reminder Dzikir</span>
-                        <p class="text-sm text-[#3B4A43]">Dapatkan notifikasi saat waktu dzikir pagi (05:00-06:00) dan petang (15:30-16:00)</p>
+    {{-- Reminder Dzikir Pagi & Petang (hanya untuk amalan dzikir) --}}
+    @php
+        $isDzikir = str_contains(strtolower($amalan->category->name ?? ''), 'dzikir') || 
+                   str_contains(strtolower($amalan->title), 'pagi') || 
+                   str_contains(strtolower($amalan->title), 'petang');
+    @endphp
+    @if ($isDzikir)
+    <div x-data="{ buka: false, apel: /iPhone|iPad|Macintosh/.test(navigator.userAgent), aktif: localStorage.getItem('mtn_reminder_dzikir_' + @js($amalan->slug)) === 'true', hapusModal: false }" class="bg-mint/10 py-4 md:py-6">
+        <div class="mx-auto max-w-6xl px-4 md:px-8">
+            <div class="relative z-10 flex flex-col gap-2">
+                <button type="button" x-on:click="aktif ? (hapusModal = true) : (buka = !buka)" :aria-expanded="buka" :class="aktif ? 'bg-hijau-tua hover:bg-tinta' : 'bg-hijau hover:bg-hijau-tua'" class="flex h-12 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold text-white transition">
+                    @include('partials.icon', ['name' => 'bell', 'class' => 'size-[18px]', 'stroke' => 2])
+                    <span x-text="aktif ? 'Jangan Ingatkan' : 'Ingatkan Dzikir'"></span>
+                </button>
+
+                {{-- Modal hapus reminder --}}
+                <div x-show="hapusModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+                    <div class="rounded-2xl bg-white p-6 max-w-sm w-full shadow-lg">
+                        <h3 class="font-semibold text-lg mb-3">Hapus Pengingat?</h3>
+                        <p class="text-sm text-[#3B4A43] mb-6">Event dzikir masih ada di kalender HP Anda. Untuk menonaktifkan pengingat:</p>
+                        <ol class="text-sm text-[#3B4A43] mb-6 space-y-2 list-decimal list-inside">
+                            <li>Buka Kalender di HP</li>
+                            <li>Cari event "Dzikir Pagi Petang"</li>
+                            <li>Tekan "Edit" atau "Delete"</li>
+                            <li>Pilih "Hapus semua acara berulang"</li>
+                        </ol>
+                        <div class="flex gap-3">
+                            <button type="button" x-on:click="hapusModal = false" class="flex-1 rounded-full border border-hijau px-4 py-2.5 text-sm font-semibold text-hijau hover:bg-mint">
+                                Nanti
+                            </button>
+                            <button type="button" x-on:click="localStorage.removeItem('mtn_reminder_dzikir_' + @js($amalan->slug)); aktif = false; hapusModal = false" class="flex-1 rounded-full bg-hijau px-4 py-2.5 text-sm font-semibold text-white hover:bg-hijau-tua">
+                                Sudah Dihapus
+                            </button>
+                        </div>
                     </div>
-                    <button type="button" x-on:click="toggle()" :class="enabled ? 'bg-hijau text-white' : 'bg-white text-hijau border border-hijau'" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition">
-                        <span x-text="enabled ? 'Aktif' : 'Aktifkan'"></span>
-                    </button>
+                </div>
+
+                <div x-show="buka && !aktif" x-cloak class="flex flex-col gap-2">
+                    <p class="px-1 pt-1 text-sm text-abu">Simpan ke kalender Anda:</p>
+                    @php
+                        $dzikir_title = $amalan->title;
+                        $dzikir_desc = 'Waktu dzikir ' . $dzikir_title . '. Mari amalkan dengan khusyu\' bersama Majelis Tasbih Nusantara.';
+                        
+                        $google_link = 'https://calendar.google.com/calendar/u/0/r/eventedit?text=' . urlencode($dzikir_title) . 
+                                      '&details=' . urlencode($dzikir_desc) . 
+                                      '&location=Majelis%20Tasbih%20Nusantara' .
+                                      '&dates=' . date('Ymd') . 'T050000/' . date('Ymd') . 'T060000';
+                    @endphp
+                    
+                    <a href="{{ $google_link }}" target="_blank" rel="noopener" x-on:click="buka = false; aktif = true; localStorage.setItem('mtn_reminder_dzikir_' + @js($amalan->slug), 'true')" :class="apel ? 'order-2' : ''" class="flex items-center gap-3 rounded-2xl border border-garis bg-white px-4 py-2.5 text-tinta hover:border-hijau">
+                        <span class="text-hijau">@include('partials.icon', ['name' => 'calendar', 'class' => 'size-5', 'stroke' => 2])</span>
+                        <span class="flex min-w-0 flex-1 flex-col">
+                            <span class="font-semibold leading-snug">Google Kalender</span>
+                            <span class="text-[13px] text-abu">HP Android dan Gmail</span>
+                        </span>
+                        @include('partials.icon', ['name' => 'chevron-right', 'class' => 'size-4 shrink-0 text-abu', 'stroke' => 2])
+                    </a>
+                    
+                    <a href="{{ route('dzikir.kalender', $amalan->slug) }}" x-on:click="buka = false; aktif = true; localStorage.setItem('mtn_reminder_dzikir_' + @js($amalan->slug), 'true')" :class="apel && 'order-1'" class="flex items-center gap-3 rounded-2xl border border-garis bg-white px-4 py-2.5 text-tinta hover:border-hijau">
+                        <span class="text-hijau">@include('partials.icon', ['name' => 'calendar', 'class' => 'size-5', 'stroke' => 2])</span>
+                        <span class="flex min-w-0 flex-1 flex-col">
+                            <span class="font-semibold leading-snug">Kalender iPhone</span>
+                            <span class="text-[13px] text-abu">Juga untuk Outlook dan lainnya</span>
+                        </span>
+                        @include('partials.icon', ['name' => 'chevron-right', 'class' => 'size-4 shrink-0 text-abu', 'stroke' => 2])
+                    </a>
                 </div>
             </div>
         </div>
-        @endif
+    </div>
+    @endif
+
+    <div x-data="counter({{ $amalan->target() }})">
         @if ($kitab)
             @if ($amalan->intro || $audio)
                 <div class="mx-auto flex max-w-6xl flex-col gap-3.5 px-4 pb-5 md:px-8">@include('partials.amalan-pengantar')</div>
