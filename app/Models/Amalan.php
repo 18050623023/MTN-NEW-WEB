@@ -16,6 +16,7 @@ class Amalan extends Model
         'category_id', 'title', 'slug', 'legacy_slug', 'subtitle', 'intro', 'hijri_month',
         'counter_target', 'pdf_file', 'pdf_url', 'audio_file', 'audio_url',
         'is_published', 'is_featured', 'sort_order', 'views',
+        'reminder_time', 'reminder_duration',
     ];
 
     protected function casts(): array
@@ -27,6 +28,7 @@ class Amalan extends Model
             'counter_target' => 'integer',
             'sort_order' => 'integer',
             'views' => 'integer',
+            'reminder_duration' => 'integer',
         ];
     }
 

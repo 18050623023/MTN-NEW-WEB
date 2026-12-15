@@ -116,6 +116,24 @@ class AmalanResource extends Resource
 
             Forms\Components\Group::make()->columnSpan(['lg' => 1])->schema([
 
+                Forms\Components\Section::make('Pengingat dzikir')->schema([
+                    Forms\Components\TextInput::make('reminder_time')
+                        ->label('Waktu pengingat (HH:MM)')
+                        ->placeholder('18:00')
+                        ->helperText('Format 24 jam. Kosongkan jika tidak ada pengingat.')
+                        ->maxLength(5)
+                        ->regex('/^([0-1]\d|2[0-3]):([0-5]\d)$/')
+                        ->validationMessages([
+                            'regex' => 'Format waktu harus HH:MM (mis. 18:00)',
+                        ]),
+                    Forms\Components\TextInput::make('reminder_duration')
+                        ->label('Durasi (menit)')
+                        ->numeric()
+                        ->minValue(1)
+                        ->placeholder('30')
+                        ->helperText('Contoh: 30 menit untuk dzikir dari 18:00-18:30'),
+                ]),
+
                 Forms\Components\Section::make('Tampilan')->schema([
                     Forms\Components\Toggle::make('is_published')
                         ->label('Tampilkan di website')

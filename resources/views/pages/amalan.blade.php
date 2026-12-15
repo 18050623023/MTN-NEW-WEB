@@ -69,8 +69,9 @@
         $isDzikir = str_contains(strtolower($amalan->category->name ?? ''), 'dzikir') || 
                    str_contains(strtolower($amalan->title), 'pagi') || 
                    str_contains(strtolower($amalan->title), 'petang');
+        $hasReminder = filled($amalan->reminder_time);
     @endphp
-    @if ($isDzikir)
+    @if ($isDzikir || $hasReminder)
     <div x-data="{ buka: false, apel: /iPhone|iPad|Macintosh/.test(navigator.userAgent), aktif: localStorage.getItem('mtn_reminder_dzikir_' + @js($amalan->slug)) === 'true', hapusModal: false }" class="bg-mint/10 py-4 md:py-6">
         <div class="mx-auto max-w-6xl px-4 md:px-8">
             <div class="relative z-10 flex flex-col gap-2">
@@ -107,10 +108,27 @@
                         $dzikir_title = $amalan->title;
                         $dzikir_desc = 'Waktu dzikir ' . $dzikir_title . '. Mari amalkan dengan khusyu\' bersama Majelis Tasbih Nusantara.';
                         
+                        // Gunakan reminder_time jika tersedia, fallback ke default
+                        if (filled($amalan->reminder_time)) {
+                            [$hour, $minute] = explode(':', $amalan->reminder_time);
+                            $start_time = $hour . $minute . '00';
+                            $duration = $amalan->reminder_duration ?? 60;
+                            $end_hour = (int)$hour + intval($duration / 60);
+                            $end_minute = ((int)$minute + ($duration % 60));
+                            if ($end_minute >= 60) {
+                                $end_hour++;
+                                $end_minute -= 60;
+                            }
+                            $end_time = str_pad($end_hour, 2, '0', STR_PAD_LEFT) . str_pad($end_minute, 2, '0', STR_PAD_LEFT) . '00';
+                        } else {
+                            $start_time = '050000';
+                            $end_time = '060000';
+                        }
+                        
                         $google_link = 'https://calendar.google.com/calendar/u/0/r/eventedit?text=' . urlencode($dzikir_title) . 
                                       '&details=' . urlencode($dzikir_desc) . 
                                       '&location=Majelis%20Tasbih%20Nusantara' .
-                                      '&dates=' . date('Ymd') . 'T050000/' . date('Ymd') . 'T060000';
+                                      '&dates=' . date('Ymd') . 'T' . $start_time . '/' . date('Ymd') . 'T' . $end_time;
                     @endphp
                     
                     <a href="{{ $google_link }}" target="_blank" rel="noopener" x-on:click="buka = false; aktif = true; localStorage.setItem('mtn_reminder_dzikir_' + @js($amalan->slug), 'true')" :class="apel ? 'order-2' : ''" class="flex items-center gap-3 rounded-2xl border border-garis bg-white px-4 py-2.5 text-tinta hover:border-hijau">
