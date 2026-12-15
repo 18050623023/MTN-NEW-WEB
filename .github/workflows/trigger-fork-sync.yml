@@ -1,0 +1,41 @@
+
+name: Trigger Fork Sync
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    if: github.repository == 'myazid13/MTN-NEW-WEB' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Trigger automatic fork synchronization
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.FORK_TRIGGER_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          echo "Starting MTN fork sync trigger"
+
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::FORK_TRIGGER_TOKEN is missing"
+            exit 1
+          fi
+
+          echo "Source repository: $GITHUB_REPOSITORY"
+          echo "Source branch: $GITHUB_REF_NAME"
+          echo "Source commit: $GITHUB_SHA"
+
+          gh workflow run auto-sync-fork.yml \
+            --repo 18050623023/MTN-NEW-WEB \
+            --ref main
+
+          echo "Fork synchronization successfully triggered."
