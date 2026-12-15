@@ -83,7 +83,21 @@ class Amalan extends Model
             return null;
         }
 
-        return route('pdf', ['slug' => $this->slug, 'v' => substr(md5($this->pdf_file ?: $this->pdf_url), 0, 8)]);
+        // Cache-busting: gunakan filemtime file lokal atau updated_at timestamp
+        $cacheKey = $this->pdf_file 
+            ? substr(md5($this->pdf_file . (filemtime(public_path('uploads/'.$this->pdf_file)) ?? 0)), 0, 8)
+            : substr(md5($this->pdf_url . $this->updated_at?->timestamp), 0, 8);
+
+        return route('pdf', ['slug' => $this->slug, 'v' => $cacheKey]);
+    }
+
+    /** Nama file unduhan PDF sesuai judul amalan. */
+    public function pdfDownloadFilename(): string
+    {
+        // Hanya hapus karakter terlarang OS, pertahankan spasi & tanda petik
+        $filename = preg_replace('/[\/\\:*?"<>|%\x00-\x1f]/', '', $this->title);
+        $filename = preg_replace('/\s+/', ' ', trim($filename)); // normalize spasi
+        return $filename ?: 'amalan' . '.pdf';
     }
 
     /** Alamat audio: file unggahan dashboard lebih diutamakan daripada file web lama. */

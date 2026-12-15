@@ -13,7 +13,7 @@ return [
         'uploads' => [
             'driver' => 'local',
             'root' => public_path('uploads'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/uploads',
+            'url' => '/uploads',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

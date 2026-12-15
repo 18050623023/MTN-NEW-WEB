@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
 class AmalanResource extends Resource
@@ -168,9 +169,14 @@ class AmalanResource extends Resource
                         ->label('Unggah PDF')
                         ->disk('uploads')
                         ->directory('pdf')
-                        ->preserveFilenames()
-                        ->acceptedFileTypes(['application/pdf'])
+                        ->mimeTypeMap(['pdf' => 'application/pdf'])
+                        ->acceptedFileTypes(['application/pdf', 'application/x-pdf'])
                         ->maxSize(65536)
+                        ->getUploadedFileNameForStorageUsing(function (UploadedFile $file): string {
+                            $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
+                            $base = Str::limit($base ?: 'amalan', 80, '');
+                            return $base.'-'.Str::lower(Str::random(8)).'.pdf';
+                        })
                         ->downloadable()
                         ->openable(),
                     Forms\Components\TextInput::make('pdf_url')

@@ -110,5 +110,5 @@ echo  Membuka browser... Biarkan jendela ini tetap terbuka selama memakai websit
 echo  Untuk mematikan: tutup jendela ini atau tekan Ctrl+C.
 echo.
 start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:8000'"
-"%PHP_EXE%" artisan serve --host=127.0.0.1 --port=8000
+"%PHP_EXE%" artisan serve --host=127.0.0.1 --port=8000 -d upload_max_filesize=64M -d post_max_size=64M
 pause

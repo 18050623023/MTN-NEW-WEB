@@ -39,7 +39,7 @@
         {{-- ==================== HP & tablet: gulir ==================== --}}
         <div x-show="!full && !book" class="flex items-center gap-2 px-4 py-3">
             <span class="min-w-0 flex-1 text-sm font-semibold text-emas-tua" x-text="total ? `${total} halaman` : 'Bacaan'">Bacaan</span>
-            <a href="{{ route('pdf', ['slug' => $amalan->slug, 'unduh' => 1]) }}" download="{{ $amalan->slug }}.pdf" aria-label="Unduh PDF" class="flex size-11 items-center justify-center rounded-full border border-garis bg-white">
+            <a href="{{ route('pdf', ['slug' => $amalan->slug, 'unduh' => 1]) }}" download="{{ $amalan->pdfDownloadFilename() }}" aria-label="Unduh PDF" class="flex size-11 items-center justify-center rounded-full border border-garis bg-white">
                 @include('partials.icon', ['name' => 'download', 'class' => 'size-[18px]', 'stroke' => 2])
             </a>
             <button type="button" x-on:click="open()" class="flex h-11 items-center gap-2 rounded-full bg-hijau px-5 text-sm font-semibold text-white hover:bg-hijau-tua">
@@ -121,7 +121,7 @@
                             @include('partials.icon', ['name' => 'plus', 'class' => 'size-5', 'stroke' => 2.2])
                         </button>
                     </div>
-                    <a x-show="!full" href="{{ route('pdf', ['slug' => $amalan->slug, 'unduh' => 1]) }}" download="{{ $amalan->slug }}.pdf" class="flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold hover:bg-krem/10">
+                    <a x-show="!full" href="{{ route('pdf', ['slug' => $amalan->slug, 'unduh' => 1]) }}" download="{{ $amalan->pdfDownloadFilename() }}" class="flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold hover:bg-krem/10">
                         @include('partials.icon', ['name' => 'download', 'class' => 'size-[18px]', 'stroke' => 2]) Unduh
                     </a>
                     <button type="button" x-show="!full" x-on:click="open()" class="flex h-11 items-center gap-2 rounded-full bg-krem px-5 text-sm font-semibold text-hijau-tua hover:bg-white">

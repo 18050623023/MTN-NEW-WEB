@@ -33,7 +33,7 @@ class PdfController extends Controller
 
         // Tombol "Unduh": kirim sebagai file PDF biasa.
         if ($request->boolean('unduh')) {
-            return response()->download($path, $amalan->slug.'.pdf', ['Content-Type' => 'application/pdf']);
+            return response()->download($path, $amalan->pdfDownloadFilename(), ['Content-Type' => 'application/pdf']);
         }
 
         // Untuk pembaca di halaman, sengaja tidak memakai tipe application/pdf:
