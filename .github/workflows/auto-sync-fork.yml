@@ -1,0 +1,71 @@
+
+name: Auto Sync Fork
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mtn-fork-sync-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == '18050623023/MTN-NEW-WEB' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Synchronize upstream to fork
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.FORK_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          echo "Starting MTN fork synchronization"
+
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::FORK_SYNC_TOKEN is missing"
+            exit 1
+          fi
+
+          git init --bare "$RUNNER_TEMP/mtn-sync.git"
+          cd "$RUNNER_TEMP/mtn-sync.git"
+
+          git remote add upstream \
+            https://github.com/myazid13/MTN-NEW-WEB.git
+
+          git remote add origin \
+            https://github.com/18050623023/MTN-NEW-WEB.git
+
+          git fetch --no-tags upstream \
+            refs/heads/main:refs/remotes/upstream/main
+
+          git fetch --no-tags origin \
+            refs/heads/main:refs/remotes/origin/main
+
+          UPSTREAM_SHA=$(git rev-parse refs/remotes/upstream/main)
+          FORK_SHA=$(git rev-parse refs/remotes/origin/main)
+
+          echo "Upstream SHA: $UPSTREAM_SHA"
+          echo "Fork SHA:     $FORK_SHA"
+
+          if [ "$UPSTREAM_SHA" = "$FORK_SHA" ]; then
+            echo "Fork is already up to date."
+            exit 0
+          fi
+
+          if ! git merge-base --is-ancestor "$FORK_SHA" "$UPSTREAM_SHA"; then
+            echo "::error::Branches cannot be fast-forwarded safely."
+            echo "::error::Manual review is required."
+            exit 1
+          fi
+
+          gh auth setup-git --hostname github.com
+
+          git push origin "$UPSTREAM_SHA:refs/heads/main"
+
+          echo "Synchronization completed successfully."
+          echo "Latest commit: $UPSTREAM_SHA"
