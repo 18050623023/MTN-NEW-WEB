@@ -102,9 +102,14 @@
     <section class="mx-auto max-w-6xl px-4 pb-4 pt-6 md:px-8 md:pb-10">
         <div @class(['batik flex flex-col gap-5 rounded-3xl bg-pasir p-6 md:p-10', 'laptop:grid laptop:grid-cols-2 laptop:items-start laptop:gap-12' => $hariBesar->isNotEmpty()]) style="--batik: #7A4A25; --batik-kuat: .1">
             <div class="flex min-w-0 flex-col gap-5">
-                <span class="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-emas-tua">@include('ornamen.kawung') Amalan bulan ini · {{ $hijriMonthName }}</span>
-                <h2 class="font-judul text-3xl leading-[1.08] md:text-4xl">{{ $hijri['day'] }} {{ $hijriMonthName }} {{ $hijri['year'] }} H</h2>
-                <p class="-mt-3 text-[17px] font-semibold text-emas-tua">{{ $jawa }}</p>
+                <div class="flex flex-wrap items-start gap-x-8 gap-y-4">
+                    <div class="flex min-w-0 flex-1 basis-56 flex-col gap-2">
+                        <span class="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-emas-tua">@include('ornamen.kawung') Amalan bulan ini · {{ $hijriMonthName }}</span>
+                        <h2 class="font-judul text-3xl leading-[1.08] md:text-4xl">{{ $hijri['day'] }} {{ $hijriMonthName }} {{ $hijri['year'] }} H</h2>
+                        <p class="text-[17px] font-semibold text-emas-tua">{{ $jawa }}</p>
+                    </div>
+                    <x-prayer-schedule class="w-full shrink-0 sm:w-[330px]" />
+                </div>
                 @foreach ($hariBesarIni as $peristiwa)
                     <a href="{{ $peristiwa['amalan']?->url() ?? route('kalender') }}" class="flex flex-col gap-0.5 rounded-2xl border-2 border-emas bg-white px-4 py-3.5 hover:ring-2 hover:ring-emas/30">
                         <span class="text-[13px] font-bold text-emas-tua">{{ $peristiwa['status'] }}</span>

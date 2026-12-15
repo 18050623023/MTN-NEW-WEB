@@ -12,12 +12,8 @@ export default defineConfig({
     ],
     server: {
         host: '0.0.0.0',
-        port: 5173,
+        port: 8080,
         middlewareMode: false,
-        hmr: {
-            host: '192.168.18.207',
-            port: 5173,
-        },
     },
     build: {
         rollupOptions: {

@@ -8,6 +8,7 @@ use App\Http\Controllers\InstallController;
 use App\Http\Controllers\KalenderController;
 use App\Http\Controllers\LiveController;
 use App\Http\Controllers\PdfController;
+use App\Http\Controllers\PrayerTimeController;
 use App\Http\Controllers\QuranController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SlugController;
@@ -28,6 +29,7 @@ Route::get('/quran/{nomor}', [QuranController::class, 'surat'])->whereNumber('no
 Route::get('/baca-pdf/{slug}', PdfController::class)->name('pdf');
 Route::get('/{amalan}/kalender', DzikurKalenderController::class)->name('dzikir.kalender');
 Route::get('/install', InstallController::class)->name('install');
+Route::get('/adzan-sekarang', [PrayerTimeController::class, 'now'])->name('adzan.now');
 
 /*
 | Semua alamat lain (/wirid, /doa-arofah, /category/doa dari web lama, dst.)
