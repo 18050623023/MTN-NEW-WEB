@@ -14,11 +14,12 @@ class Pengingat
     /** Link yang langsung membuka Google Kalender dengan isian event. */
     public static function google(Event $event): string
     {
+        // Google Kalender pakai UTC untuk dates, ctz untuk zona waktu tampilan
         return 'https://calendar.google.com/calendar/render?'.http_build_query([
             'action' => 'TEMPLATE',
             'text' => $event->title,
             'dates' => $event->starts_at->utc()->format(self::WAKTU).'/'.$event->selesai()->utc()->format(self::WAKTU),
-            'ctz' => config('app.timezone'),
+            'ctz' => 'UTC',
             'location' => (string) $event->place,
             'details' => self::keterangan($event),
         ]);
