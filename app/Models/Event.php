@@ -61,8 +61,8 @@ class Event extends Model
     public function scopeMendatang(Builder $query): Builder
     {
         return $query->where(fn ($q) => $q
-            ->where('ends_at', '>=', now())
-            ->orWhere(fn ($q) => $q->whereNull('ends_at')->where('starts_at', '>=', now()->subHours(self::LAMA))));
+            ->where('starts_at', '>=', now()->subHours(self::LAMA))
+            ->where(fn ($q) => $q->where('ends_at', '>=', now())->orWhereNull('ends_at')));
     }
 
     public function scopeLewat(Builder $query): Builder
