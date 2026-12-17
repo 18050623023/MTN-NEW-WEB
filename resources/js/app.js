@@ -435,7 +435,7 @@ document.addEventListener('alpine:init', () => {
 });
 
 /* Tombol Bagikan: pakai Web Share API atau copy ke clipboard. */
-window.share = (title, url) => ({
+Alpine.data('share', (title, url) => ({
     copied: false,
 
     async run() {
@@ -455,7 +455,7 @@ window.share = (title, url) => ({
             alert('Gagal membagikan. Coba salin manual.');
         }
     },
-});
+}));
 
 Alpine.start();
 
