@@ -108,7 +108,9 @@
                         <h2 class="font-judul text-3xl leading-[1.08] md:text-4xl">{{ $hijri['day'] }} {{ $hijriMonthName }} {{ $hijri['year'] }} H</h2>
                         <p class="text-[17px] font-semibold text-emas-tua">{{ $jawa }}</p>
                     </div>
-                    <x-prayer-schedule class="w-full shrink-0 sm:w-[330px]" />
+                    @if ($site['show_prayer_schedule'] ?? true)
+                        <x-prayer-schedule class="w-full shrink-0 sm:w-[330px]" />
+                    @endif
                 </div>
                 @foreach ($hariBesarIni as $peristiwa)
                     <a href="{{ $peristiwa['amalan']?->url() ?? route('kalender') }}" class="flex flex-col gap-0.5 rounded-2xl border-2 border-emas bg-white px-4 py-3.5 hover:ring-2 hover:ring-emas/30">

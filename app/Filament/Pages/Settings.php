@@ -45,7 +45,6 @@ class Settings extends Page implements HasForms
         return $form
             ->schema([
                 Forms\Components\Tabs::make('pengaturan')->tabs([
-
                     Forms\Components\Tabs\Tab::make('Umum')->icon('heroicon-o-home')->schema([
                         Forms\Components\TextInput::make('site_name')->label('Nama situs')->required(),
                         Forms\Components\TextInput::make('tagline')->label('Slogan singkat'),
@@ -130,6 +129,13 @@ class Settings extends Page implements HasForms
                         Forms\Components\TextInput::make('youtube_url')->label('Link YouTube')->url(),
                         Forms\Components\Textarea::make('footer_text')->label('Teks footer')->rows(2),
                         Forms\Components\TextInput::make('developer_credit')->label('Kredit pengembang (opsional)'),
+                    ]),
+
+                    Forms\Components\Tabs\Tab::make('Tampilan')->icon('heroicon-o-eye')->schema([
+                        Forms\Components\Toggle::make('show_prayer_schedule')
+                            ->label('Tampilkan jadwal sholat di beranda')
+                            ->helperText('Nyalakan untuk menampilkan kartu jadwal adzan di bagian beranda.')
+                            ->default(true),
                     ]),
                 ])->persistTabInQueryString(),
             ])

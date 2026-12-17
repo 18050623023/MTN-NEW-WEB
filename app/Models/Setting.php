@@ -42,6 +42,8 @@ class Setting extends Model
 
             'footer_text' => 'Website resmi Majelis Tasbih Nusantara. Himpunan dzikir dan wirid warisan Sang Sakaguru.',
             'developer_credit' => null,
+
+            'show_prayer_schedule' => true,
         ];
     }
 
