@@ -1,5 +1,9 @@
 {{-- Tombol pengingat: menyimpan event ke kalender masing-masing jamaah. Perlu: $event. --}}
-@if ($event->starts_at->isFuture())
+@php
+    $now = \Illuminate\Support\Carbon::now();
+    $starts = $event->starts_at->tz($now->getTimezone());
+@endphp
+@if ($starts->gt($now))
     <div x-data="{ buka: false, apel: /iPhone|iPad|Macintosh/.test(navigator.userAgent) }" class="relative z-10 flex flex-col gap-2">
         <button type="button" x-on:click="buka = ! buka" :aria-expanded="buka" aria-expanded="false" class="flex h-12 items-center justify-center gap-2 rounded-full bg-hijau px-5 text-[15px] font-semibold text-white hover:bg-hijau-tua">
             @include('partials.icon', ['name' => 'bell', 'class' => 'size-[18px]', 'stroke' => 2])

@@ -434,6 +434,29 @@ document.addEventListener('alpine:init', () => {
     }));
 });
 
+/* Tombol Bagikan: pakai Web Share API atau copy ke clipboard. */
+window.share = (title, url) => ({
+    copied: false,
+
+    async run() {
+        if (navigator.share) {
+            try {
+                await navigator.share({ title, url });
+                return;
+            } catch {
+                // Fallback ke clipboard
+            }
+        }
+        try {
+            await navigator.clipboard.writeText(`${title}\n${url}`);
+            this.copied = true;
+            setTimeout(() => (this.copied = false), 2000);
+        } catch {
+            alert('Gagal membagikan. Coba salin manual.');
+        }
+    },
+});
+
 Alpine.start();
 
 /* Titik merah di menu Event & Live saat majelis sedang siaran langsung. */
