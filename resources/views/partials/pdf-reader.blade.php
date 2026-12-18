@@ -15,7 +15,7 @@
     x-show="inline || full"
     x-cloak
 >
-    <section aria-label="Bacaan {{ $amalan->title }}" class="bg-pasir" :class="full && 'fixed inset-0 z-50 flex flex-col'">
+    <section aria-label="Bacaan {{ $amalan->title }}" class="bg-pasir" :class="full && 'fixed inset-0 z-50 flex flex-col'" style="background-image: url('{{ asset('images/logo-1.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
 
         {{-- Bilah atas saat layar penuh (HP & tablet) --}}
         <div x-show="full && !book" x-cloak class="shrink-0 bg-hijau-tua pt-[env(safe-area-inset-top)] text-krem">
@@ -74,7 +74,7 @@
                         <div class="kitab-hal kitab-kertas" data-lembar="judul">
                             <div class="kitab-bingkai">
                                 <div class="kitab-hiasan pola-bintang"></div>
-                                <img src="{{ asset('images/logo.webp') }}" alt="" class="relative w-[16cqw]">
+                                <img src="{{ asset('images/logoresmimtn.png') }}" alt="" class="relative w-[16cqw]">
                                 <span class="kitab-nama">{{ $amalan->title }}</span>
                                 <span class="kitab-kecil">{{ $amalan->subtitle ?: $site['site_name'] }}</span>
                             </div>
