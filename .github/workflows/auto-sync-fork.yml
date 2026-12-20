@@ -58,7 +58,3 @@ jobs:
           echo "Synchronization completed successfully."
           echo "Latest commit: $(git rev-parse HEAD)"
 
-          git push origin "$UPSTREAM_SHA:refs/heads/main"
-
-          echo "Synchronization completed successfully."
-          echo "Latest commit: $UPSTREAM_SHA"
