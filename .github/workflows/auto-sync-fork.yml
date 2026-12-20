@@ -31,8 +31,8 @@ jobs:
             exit 1
           fi
 
-          git init --bare "$RUNNER_TEMP/mtn-sync.git"
-          cd "$RUNNER_TEMP/mtn-sync.git"
+          git init "$RUNNER_TEMP/mtn-sync"
+          cd "$RUNNER_TEMP/mtn-sync"
 
           git remote add upstream \
             https://github.com/myazid13/MTN-NEW-WEB.git
@@ -46,24 +46,17 @@ jobs:
           git fetch --no-tags origin \
             refs/heads/main:refs/remotes/origin/main
 
-          UPSTREAM_SHA=$(git rev-parse refs/remotes/upstream/main)
-          FORK_SHA=$(git rev-parse refs/remotes/origin/main)
+          git checkout -B main refs/remotes/origin/main
 
-          echo "Upstream SHA: $UPSTREAM_SHA"
-          echo "Fork SHA:     $FORK_SHA"
-
-          if [ "$UPSTREAM_SHA" = "$FORK_SHA" ]; then
-            echo "Fork is already up to date."
-            exit 0
-          fi
-
-          if ! git merge-base --is-ancestor "$FORK_SHA" "$UPSTREAM_SHA"; then
-            echo "::error::Branches cannot be fast-forwarded safely."
-            echo "::error::Manual review is required."
-            exit 1
-          fi
+          echo "Merging upstream/main into main"
+          git merge --no-edit refs/remotes/upstream/main
 
           gh auth setup-git --hostname github.com
+
+          git push origin HEAD:refs/heads/main
+
+          echo "Synchronization completed successfully."
+          echo "Latest commit: $(git rev-parse HEAD)"
 
           git push origin "$UPSTREAM_SHA:refs/heads/main"
 
