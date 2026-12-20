@@ -8,7 +8,7 @@
     <meta property="og:title" content="@yield('title', $site['site_name'])">
     <meta property="og:description" content="@yield('description', $site['hero_text'])">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="{{ asset('images/icon-512.png') }}">
+    <meta property="og:image" content="{{ asset('images/logoresmimtn.png') }}">
     <meta name="theme-color" content="#0B3D2C">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/icon-192.png') }}">
