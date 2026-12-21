@@ -15,7 +15,7 @@
     x-show="inline || full"
     x-cloak
 >
-    <section aria-label="Bacaan {{ $amalan->title }}" class="bg-pasir" :class="full && 'fixed inset-0 z-50 flex flex-col'" style="background-image: url('{{ asset('images/logo-1.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <section aria-label="Bacaan {{ $amalan->title }}" class="bg-pasir" :class="full && 'fixed inset-0 z-50 flex flex-col'" style="background-size: cover; background-position: center; background-attachment: fixed;">
 
         {{-- Bilah atas saat layar penuh (HP & tablet) --}}
         <div x-show="full && !book" x-cloak class="shrink-0 bg-hijau-tua pt-[env(safe-area-inset-top)] text-krem">
