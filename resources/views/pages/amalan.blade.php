@@ -189,7 +189,7 @@
                         <article @if ($panjang) data-bagian="{{ $line->heading ?: 'Bagian '.$loop->iteration }}" @endif class="flex scroll-mt-24 flex-col gap-3 rounded-[20px] border border-garis bg-white p-5 md:px-7 md:py-6">
                             <div class="flex items-center gap-3">
                                 @unless ($panjang && $line->heading)
-                                    <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-mint text-sm font-bold text-hijau">{{ $loop->iteration }}</span>
+                                    <span class="nomor-bintang">{{ $loop->iteration }}</span>
                                 @endunless
                                 @if ($line->heading)
                                     <h2 @class(['flex-1', 'font-judul text-xl text-hijau' => $panjang, 'font-semibold' => ! $panjang])>{{ $line->heading }}</h2>
@@ -249,7 +249,20 @@
                             @endforeach
                         </ol>
                     </nav>
-                @else
+                    @unless ($amalan->slug === 'tawasul')
+                    <section aria-label="Penghitung dzikir" class="flex flex-col items-center gap-3.5 rounded-3xl bg-hijau-tua p-6 text-center text-krem">
+                        <span class="text-xs font-bold uppercase tracking-[0.08em] text-emas-muda">Penghitung dzikir</span>
+                        <button type="button" x-on:click="tap()" aria-label="Tambah hitungan dzikir" class="size-40 rounded-full p-[9px]" :style="ring" style="background: #164A37">
+                            <span class="flex size-full flex-col items-center justify-center gap-1 rounded-full bg-hijau-tua">
+                                <span class="font-judul text-5xl leading-none" x-text="count">0</span>
+                                <span class="text-[13px] text-abu-muda">klik</span>
+                            </span>
+                        </button>
+                        <span class="text-[17px] font-semibold" x-text="done ? `Selesai, ${target}× tercapai` : `${count} dari ${target}×`">0 dari {{ $amalan->target() }}×</span>
+                        <button type="button" x-on:click="reset()" class="h-11 rounded-full border border-krem/35 px-5 text-sm font-semibold hover:bg-krem/10">Ulangi hitungan</button>
+                    </section>
+                    @endunless
+                @elseif (!$panjang && $amalan->slug !== 'tawasul')
                 <section aria-label="Penghitung dzikir" class="flex flex-col items-center gap-3.5 rounded-3xl bg-hijau-tua p-6 text-center text-krem">
                     <span class="text-xs font-bold uppercase tracking-[0.08em] text-emas-muda">Penghitung dzikir</span>
                     <button type="button" x-on:click="tap()" aria-label="Tambah hitungan dzikir" class="size-40 rounded-full p-[9px]" :style="ring" style="background: #164A37">
@@ -301,7 +314,7 @@
         </section>
 
         {{-- Penghitung (mobile), di atas navigasi bawah --}}
-        @unless ($panjang)
+        @unless ($amalan->slug === 'tawasul')
         <section aria-label="Penghitung dzikir" class="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 lg:hidden">
             <div class="mx-auto flex max-w-md items-center gap-4 rounded-t-3xl bg-hijau-tua px-5 py-3 text-krem shadow-[0_-8px_24px_rgba(0,0,0,0.15)]">
                 <button type="button" x-on:click="tap()" aria-label="Tambah hitungan dzikir" class="size-[76px] shrink-0 rounded-full p-1.5" :style="ring" style="background: #164A37">
