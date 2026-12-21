@@ -85,7 +85,7 @@ class Amalan extends Model
 
         // Cache-busting: gunakan filemtime file lokal atau updated_at timestamp
         $cacheKey = $this->pdf_file 
-            ? substr(md5($this->pdf_file . (filemtime(public_path('uploads/'.$this->pdf_file)) ?? 0)), 0, 8)
+            ? substr(md5($this->pdf_file . (@filemtime(public_path('uploads/'.$this->pdf_file)) ?? $this->updated_at?->timestamp ?? 0)), 0, 8)
             : substr(md5($this->pdf_url . $this->updated_at?->timestamp), 0, 8);
 
         return route('pdf', ['slug' => $this->slug, 'v' => $cacheKey]);
