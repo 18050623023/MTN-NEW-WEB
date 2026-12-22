@@ -202,6 +202,13 @@
                             </div>
                             @if ($line->arabic)
                                 <p lang="ar" dir="rtl" class="arab text-tinta" style="font-size: 32px" :style="`font-size: ${size}px`">{!! nl2br(e($line->arabic)) !!}</p>
+                                <script>
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    document.querySelectorAll('.arab').forEach(function(el) {
+                                        el.innerHTML = el.innerHTML.replace(/(^|[\s،])([٠-٩]+)(?=[\s،]|$)/g, '$1<span class="verse-circle">$2</span>');
+                                    });
+                                });
+                                </script>
                             @endif
                             @if ($line->latin)
                                 <p x-show="latin" class="text-[17px] italic leading-relaxed text-hijau">{!! nl2br(e($line->latin)) !!}</p>
