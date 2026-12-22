@@ -23,6 +23,7 @@ Route::get('/tentang', AboutController::class)->name('about');
 Route::get('/kalender', KalenderController::class)->name('kalender');
 Route::get('/event', [EventController::class, 'index'])->name('event');
 Route::get('/event/{event}/kalender', [EventController::class, 'kalender'])->whereNumber('event')->name('event.kalender');
+Route::get('/event/{event}', [EventController::class, 'show'])->whereNumber('event')->name('event.show');
 Route::get('/live/status', [LiveController::class, 'status']);
 Route::get('/live/{live?}', [LiveController::class, 'index'])->whereNumber('live')->name('live');
 Route::get('/quran', [QuranController::class, 'index'])->name('quran');
