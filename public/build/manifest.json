@@ -21,7 +21,7 @@
     "src": "resources/fonts/lpmq-isep-misbah.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-XyaIljo5.js",
+    "file": "assets/app-CDSiICF2.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -40,7 +40,7 @@
     ]
   },
   "resources/js/pdf.js": {
-    "file": "assets/pdf-B-IcRIA2.js",
+    "file": "assets/pdf-CWaPMqV3.js",
     "name": "pdf",
     "src": "resources/js/pdf.js",
     "isDynamicEntry": true,

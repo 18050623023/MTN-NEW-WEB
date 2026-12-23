@@ -8,6 +8,11 @@ import { openBook } from './kitab.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
+// Hosting beberapa server mengirim .js sebagai application/x-javascript,
+// yang ditolak browser untuk module worker PDF.js. Pakai route lokal yang
+// paksa Content-Type: text/javascript.
+pdfjs.GlobalWorkerOptions.workerSrc = '/pdf-worker';
+
 /* Batas ukuran gambar per halaman, agar memori HP tidak habis. */
 const MAX_PIXELS = 6_000_000;
 

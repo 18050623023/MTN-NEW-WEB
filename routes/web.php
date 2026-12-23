@@ -29,6 +29,17 @@ Route::get('/live/{live?}', [LiveController::class, 'index'])->whereNumber('live
 Route::get('/quran', [QuranController::class, 'index'])->name('quran');
 Route::get('/quran/{nomor}', [QuranController::class, 'surat'])->whereNumber('nomor')->name('quran.surat');
 Route::get('/baca-pdf/{slug}', PdfController::class)->name('pdf');
+
+// Serve worker PDF.js dengan MIME yang benar (beberapa server mengirim .js
+// sebagai application/x-javascript yang ditolak browser untuk module worker).
+Route::get('/pdf-worker', function () {
+    $files = glob(public_path('build/assets/pdf.worker.min-*.js'));
+    rsort($files);
+    $file = $files[0] ?? null;
+    abort_unless($file && is_file($file), 404);
+
+    return response()->file($file, ['Content-Type' => 'text/javascript', 'Cache-Control' => 'public, max-age=2592000, immutable']);
+})->name('pdf.worker');
 Route::get('/{amalan}/kalender', DzikurKalenderController::class)->name('dzikir.kalender');
 Route::get('/install', InstallController::class)->name('install');
 Route::get('/adzan-sekarang', [PrayerTimeController::class, 'now'])->name('adzan.now');
