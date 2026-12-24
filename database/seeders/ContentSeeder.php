@@ -66,7 +66,9 @@ class ContentSeeder extends Seeder
                     ['Allahumma Barik Lana fi Rajaba', 'allahumma-barik-lana-fi-rajaba', null, 'Bulan Rajab', 7, null, '2025/01/Allahumma-Barik-Lana-fi-Rajaba.mp3'],
                     ['Allahu Laa Matluban Illah', 'allahu-laa-matluban-illah', 'allahu', null, null, null, '2025/01/Allahu.mp3'],
                     ['Alhamdulillah', 'alhamdulillah', 'alha', null, null, null, '2025/01/Al-Hamdulillah.mp3'],
-                    ['Allah Robbuna Allah Hasbuna', 'allah-robbuna-allah-hasbuna', null, null, null, null, '2025/01/Allah-Robbuna-Allah-Hasbuna-06-02-23-17-16-32.mp3'],
+                    // File 2025/01/Allah-Robbuna-Allah-Hasbuna-06-02-23-17-16-32.mp3 sudah terhapus
+                    // di web lama (404); pakai file 2025/02 yang masih tersedia.
+                    ['Allah Robbuna Allah Hasbuna', 'allah-robbuna-allah-hasbuna', null, null, null, null, '2025/02/Dzikir-Allah-Robbuna-Allah-Hasbuna.mp3'],
                     ['Astagfirullah mimma Karihallah', 'astagfirullah-mimma-karihallah', 'dzikir-allahu-astagfirullah-mimma-karihallah', null, null, null, '2025/02/Dzikir-Allahu-Astagfirullah-mimma-Karihallah.mp3'],
                     ["Dzikir Tahlil I'tikaf", 'dzikir-tahlil-itikaf', 'dzikir-tahlil_itikaf', null, null, null, '2025/02/Dzikir-Tahlil_Itikaf.mp3'],
                     // Catatan: di web lama, audio "Ya Farijal" sama dengan file "Adrikni Sholawat". Mohon dicek & diganti.
