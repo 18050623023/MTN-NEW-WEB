@@ -21,15 +21,17 @@ class JausyanKabirSeeder extends Seeder
     public function run(): void
     {
         $category = Category::query()->where('slug', 'wirid')->first();
+        $data = database_path('data/jausyan-kabir');
+
+        if (! Storage::disk('uploads')->exists('pdf/jausyan-kabir.pdf') && is_file($data.'.pdf')) {
+            Storage::disk('uploads')->put('pdf/jausyan-kabir.pdf', File::get($data.'.pdf'));
+        }
 
         if (! $category || Amalan::query()->where('slug', 'jausyan-kabir')->exists()) {
             return;
         }
 
-        $data = database_path('data/jausyan-kabir');
         $lines = json_decode(File::get($data.'.json'), true, flags: JSON_THROW_ON_ERROR);
-
-        Storage::disk('uploads')->put('pdf/jausyan-kabir.pdf', File::get($data.'.pdf'));
 
         DB::transaction(function () use ($category, $lines) {
             $amalan = Amalan::query()->create([

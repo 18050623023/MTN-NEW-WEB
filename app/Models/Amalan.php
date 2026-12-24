@@ -70,6 +70,18 @@ class Amalan extends Model
     public function pdfLink(): ?string
     {
         if (filled($this->pdf_file)) {
+            if (is_file(Storage::disk('uploads')->path($this->pdf_file))) {
+                return Storage::disk('uploads')->url($this->pdf_file);
+            }
+
+            if (is_file(database_path('data/'.basename($this->pdf_file)))) {
+                return route('pdf', ['slug' => $this->slug, 'unduh' => 1]);
+            }
+
+            if (filled($this->pdf_url)) {
+                return self::legacyUrl($this->pdf_url);
+            }
+
             return Storage::disk('uploads')->url($this->pdf_file);
         }
 
@@ -84,9 +96,16 @@ class Amalan extends Model
         }
 
         // Cache-busting: gunakan filemtime file lokal atau updated_at timestamp
-        $cacheKey = $this->pdf_file 
-            ? substr(md5($this->pdf_file . (@filemtime(public_path('uploads/'.$this->pdf_file)) ?? $this->updated_at?->timestamp ?? 0)), 0, 8)
-            : substr(md5($this->pdf_url . $this->updated_at?->timestamp), 0, 8);
+        if ($this->pdf_file) {
+            $localPath = Storage::disk('uploads')->path($this->pdf_file);
+            if (! is_file($localPath)) {
+                $localPath = database_path('data/'.basename($this->pdf_file));
+            }
+            $mtime = is_file($localPath) ? @filemtime($localPath) : false;
+            $cacheKey = substr(md5($this->pdf_file . ($mtime ?: $this->updated_at?->timestamp ?: 0)), 0, 8);
+        } else {
+            $cacheKey = substr(md5($this->pdf_url . $this->updated_at?->timestamp), 0, 8);
+        }
 
         return route('pdf', ['slug' => $this->slug, 'v' => $cacheKey]);
     }
@@ -97,7 +116,7 @@ class Amalan extends Model
         // Hanya hapus karakter terlarang OS, pertahankan spasi & tanda petik
         $filename = preg_replace('/[\/\\:*?"<>|%\x00-\x1f]/', '', $this->title);
         $filename = preg_replace('/\s+/', ' ', trim($filename)); // normalize spasi
-        return $filename ?: 'amalan' . '.pdf';
+        return ($filename ?: 'amalan') . '.pdf';
     }
 
     /** Alamat audio: file unggahan dashboard lebih diutamakan daripada file web lama. */

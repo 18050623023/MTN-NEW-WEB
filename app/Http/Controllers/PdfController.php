@@ -26,10 +26,14 @@ class PdfController extends Controller
         abort_unless($amalan?->hasPdf(), 404);
 
         $path = filled($amalan->pdf_file)
-            ? Storage::disk('uploads')->path($amalan->pdf_file)
-            : $this->download($amalan->pdfLink());
+            ? $this->resolveLocalPdf($amalan)
+            : null;
 
-        abort_unless(is_file($path), 404);
+        if (! $path && filled($amalan->pdf_url)) {
+            $path = $this->download(Amalan::legacyUrl($amalan->pdf_url));
+        }
+
+        abort_unless($path && is_file($path), 404);
 
         // Tombol "Unduh": kirim sebagai file PDF biasa.
         if ($request->boolean('unduh')) {
@@ -44,6 +48,32 @@ class PdfController extends Controller
         $response->headers->set('Cache-Control', 'private, max-age=2592000');
 
         return $response;
+    }
+
+    protected function resolveLocalPdf(Amalan $amalan): ?string
+    {
+        $disk = Storage::disk('uploads');
+        $path = $disk->path($amalan->pdf_file);
+
+        if (is_file($path)) {
+            return $path;
+        }
+
+        // File bawaan seeder (mis. database/data/jausyan-kabir.pdf) ikut di git,
+        // sedangkan public/uploads/* di-gitignore sehingga tidak ikut deploy.
+        $bundled = database_path('data/'.basename($amalan->pdf_file));
+
+        if (is_file($bundled)) {
+            try {
+                $disk->put($amalan->pdf_file, File::get($bundled));
+            } catch (\Throwable) {
+                // Jika folder uploads tidak bisa ditulis, sajikan langsung dari database/data.
+            }
+
+            return is_file($path) ? $path : $bundled;
+        }
+
+        return null;
     }
 
     protected function download(string $url): string
