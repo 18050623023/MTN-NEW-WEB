@@ -95,19 +95,7 @@
                     </span>
                 </a>
             @endforeach
-        </div>
-    </section>
-
-    {{-- Piwulang Guru --}}
-    <section class="mx-auto max-w-6xl px-4 pb-12 pt-6 md:px-8 md:pb-20">
-        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div class="flex flex-col gap-2">
-                <span class="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-emas-tua">@include('ornamen.kawung') Piwulang Guru</span>
-                <h2 class="font-judul text-3xl md:text-4xl">Kumpulan piwulang dari Sang Sakaguru</h2>
-            </div>
-            <p class="max-w-md text-base leading-relaxed text-abu">Materi pengajaran dan nasihat spiritual dari Sang Sakaguru.</p>
-        </div>
-        <div class="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+            {{-- Piwulang Guru --}}
             @php
                 $piwulangGuru = [
                     ['title' => 'Piwulang 1: Keutamaan Ilmu', 'category' => 'Piwulang', 'type' => 'Teks Arab · latin · arti', 'url' => '#', 'icon' => 'book-open'],
