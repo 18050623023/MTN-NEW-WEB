@@ -40,6 +40,9 @@
     @case('pause')<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>@break
     @case('prev')<path d="M18 6v12L9 12z"/><rect x="5" y="6" width="2.5" height="12" rx="1"/>@break
     @case('next')<path d="M6 6v12l9-6z"/><rect x="16.5" y="6" width="2.5" height="12" rx="1"/>@break
+    @case('sort')<path d="M8 7l4-4 4 4"/><path d="M4 17h16"/><path d="M8 21l4 4 4-4"/>@break
+    @case('shuffle')<path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>@break
+    @case('repeat-one')<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>@break
     @default<circle cx="12" cy="12" r="8"/>
 @endswitch
 </svg>
