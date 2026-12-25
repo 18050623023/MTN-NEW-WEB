@@ -35,13 +35,6 @@
         </nav>
 
         <div class="flex shrink-0 items-center gap-2">
-            <button type="button" x-data @click="Alpine.store('darkMode').toggle()" aria-label="Toggle dark mode" @class([
-                'flex size-11 items-center justify-center rounded-full border',
-                'border-hijau bg-hijau text-white' => request()->routeIs('search'),
-                'border-garis bg-white text-tinta hover:border-hijau' => ! request()->routeIs('search'),
-            ])>
-                @include('partials.icon', ['name' => 'moon', 'class' => 'size-5', 'stroke' => 2])
-            </button>
             <a href="{{ route('search') }}" aria-label="Cari amalan" @class([
                 'flex size-11 items-center justify-center rounded-full border',
                 'border-hijau bg-hijau text-white' => request()->routeIs('search'),
