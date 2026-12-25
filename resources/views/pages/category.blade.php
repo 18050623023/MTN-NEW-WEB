@@ -51,32 +51,4 @@
             </div>
         @endif
     </section>
-
-    <section class="mx-auto max-w-6xl px-4 pb-12 pt-6 md:px-8">
-        <h2 class="font-judul text-3xl md:text-4xl mb-6">Piwulang Guru</h2>
-        <div class="grid gap-3 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
-            @php
-                $piwulangGuru = [
-                    ['title' => 'Piwulang 1: Keutamaan Ilmu', 'url' => '#', 'type' => 'Teks Arab · latin · arti'],
-                    ['title' => 'Piwulang 2: Adab Belajar', 'url' => '#', 'type' => 'Teks Arab · latin · arti'],
-                    ['title' => 'Piwulang 3: Adab Mengajar', 'url' => '#', 'type' => 'Teks Arab · latin · arti'],
-                ];
-            @endphp
-            @foreach ($piwulangGuru as $item)
-                <a href="{{ $item['url'] }}" class="group flex min-w-0 items-center gap-3.5 rounded-2xl border border-garis bg-white p-3.5 text-tinta hover:border-hijau sm:flex-col sm:items-stretch sm:gap-3.5 sm:rounded-[20px] sm:p-6">
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-mint text-[15px] font-bold text-hijau">{{ $loop->iteration }}</span>
-                        <span class="hidden rounded-full bg-pasir px-3 py-1 text-xs font-bold text-emas-tua sm:inline">Piwulang</span>
-                    </div>
-                    <div class="flex min-w-0 flex-1 flex-col gap-1 sm:gap-2">
-                        <span class="font-semibold leading-snug sm:font-judul sm:text-[23px] sm:leading-[1.1]">{{ $item['title'] }}</span>
-                        <span class="text-xs font-semibold text-emas-tua sm:hidden">Piwulang</span>
-                        <span class="hidden text-sm text-abu sm:block">{{ $item['type'] }}</span>
-                    </div>
-                    <span class="hidden border-t border-[#EFEADF] pt-3 text-[15px] font-semibold text-hijau sm:mt-auto sm:block">Baca piwulang →</span>
-                    <span class="text-abu sm:hidden">@include('partials.icon', ['name' => 'chevron-right', 'class' => 'size-5', 'stroke' => 2])</span>
-                </a>
-            @endforeach
-        </div>
-    </section>
 @endsection
