@@ -37,6 +37,7 @@
     @include('partials.bottom-nav')
 
     @stack('scripts')
+    @if (!app()->environment('local'))
     @vite('resources/js/app.js')
     <script>
     if ('serviceWorker' in navigator) {
@@ -47,5 +48,6 @@
         });
     }
     </script>
+    @endif
 </body>
 </html>
