@@ -20,17 +20,17 @@ class DownloadController extends Controller
             ? $track->audio_url
             : 'https://majelistasbihnusantara.com' . $track->audio_url;
 
-        // Fetch remote file
-        $response = Http::timeout(60)->get($audioUrl);
-
-        if (!$response->successful()) {
-            return response()->json(['error' => 'Failed to fetch audio'], 500);
-        }
-
         $filename = $track->slug . '.mp3';
 
-        return response($response->body(), 200)
-            ->header('Content-Type', 'audio/mpeg')
-            ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        // Stream download (tidak load ke memory)
+        return response()->streamDownload(function () use ($audioUrl) {
+            $stream = fopen($audioUrl, 'r');
+            if ($stream) {
+                fpassthru($stream);
+                fclose($stream);
+            }
+        }, $filename, [
+            'Content-Type' => 'audio/mpeg',
+        ]);
     }
 }
