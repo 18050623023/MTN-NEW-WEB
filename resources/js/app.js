@@ -3,6 +3,89 @@ import { balikLembar, hp, layarPenuh, simpan } from './bersama.js';
 import './quran.js';
 import './reminder.js';
 
+// Dark mode store
+Alpine.store('darkMode', {
+    enabled: simpan.get('mtn_dark_mode', false),
+    toggle() {
+        this.enabled = !this.enabled;
+        simpan.set('mtn_dark_mode', this.enabled);
+        document.documentElement.classList.toggle('dark', this.enabled);
+    },
+    init() {
+        document.documentElement.classList.toggle('dark', this.enabled);
+    }
+});
+
+// Queue store (local only)
+Alpine.store('queue', {
+    items: simpan.get('mtn_queue', []),
+    i: 0,
+
+    add(track) {
+        if (!this.items.some(t => t.slug === track.slug)) {
+            this.items.push(track);
+            simpan.set('mtn_queue', this.items);
+        }
+    },
+    remove(slug) {
+        this.items = this.items.filter(t => t.slug !== slug);
+        if (this.i >= this.items.length) this.i = Math.max(0, this.items.length - 1);
+        simpan.set('mtn_queue', this.items);
+    },
+    move(from, to) {
+        if (from === to) return;
+        const [removed] = this.items.splice(from, 1);
+        this.items.splice(to, 0, removed);
+        simpan.set('mtn_queue', this.items);
+    },
+    clear() {
+        this.items = [];
+        this.i = 0;
+        simpan.set('mtn_queue', []);
+    },
+    current() {
+        return this.items[this.i] || null;
+    },
+    next() {
+        if (this.i < this.items.length - 1) {
+            this.i++;
+        } else {
+            this.i = 0; // loop back
+        }
+        simpan.set('mtn_queue_items_i', this.i);
+        return this.items[this.i];
+    },
+    prev() {
+        if (this.i > 0) {
+            this.i--;
+        } else {
+            this.i = this.items.length - 1;
+        }
+        simpan.set('mtn_queue_items_i', this.i);
+        return this.items[this.i];
+    },
+    load(index, autoplay = true) {
+        this.i = index;
+        simpan.set('mtn_queue_items_i', this.i);
+        return this.items[index];
+    }
+});
+
+// Volume normalization store (per-track)
+Alpine.store('volume', {
+    defaults: 1.0,
+    tracks: simpan.get('mtn_volume_tracks', {}),
+
+    set(slug, value) {
+        this.tracks[slug] = value;
+        simpan.set('mtn_volume_tracks', this.tracks);
+    },
+
+    get(slug) {
+        return this.tracks[slug] ?? this.defaults;
+    }
+});
+
 window.Alpine = Alpine;
 
 document.addEventListener('alpine:init', () => {
@@ -299,6 +382,8 @@ document.addEventListener('alpine:init', () => {
         duration: 0,
         loading: false,
         autoplayMode: 'sequential', // 'sequential' | 'shuffle' | 'repeat-one'
+        counter: 0,
+        target: 33,
 
         get track() {
             return this.tracks[this.i] || null;
@@ -319,6 +404,10 @@ document.addEventListener('alpine:init', () => {
             a.addEventListener('playing', () => (this.loading = false));
             a.addEventListener('ended', () => this.onEnded());
             if (this.track) a.src = this.track.src;
+            this.initCounter();
+            // Set volume dari store
+            const vol = this.getVolume();
+            a.volume = vol;
         },
         onEnded() {
             if (this.autoplayMode === 'repeat-one') {
@@ -334,7 +423,11 @@ document.addEventListener('alpine:init', () => {
             this.duration = 0;
             const a = this.$refs.audio;
             a.src = this.track.src;
+            // Set volume dari store per track
+            const vol = this.getVolume();
+            a.volume = vol;
             if (autoplay) a.play().catch(() => {});
+            this.initCounter();
         },
         pick(index) {
             index === this.i ? this.toggle() : this.load(index);
@@ -393,6 +486,45 @@ document.addEventListener('alpine:init', () => {
                 ? this.track.audio_url
                 : 'https://majelistasbihnusantara.com' + this.track.audio_url;
             window.open(audioUrl, '_blank');
+        },
+        // Volume control dengan normalization per track
+        getVolume() {
+            const track = this.track;
+            if (!track) return 1.0;
+            const savedVolume = Alpine.store('volume').get(track.slug);
+            return savedVolume;
+        },
+        setVolume(value) {
+            const track = this.track;
+            if (!track) return;
+            Alpine.store('volume').set(track.slug, value);
+            this.$refs.audio.volume = value;
+        },
+        // Counter putaran per sesi
+        initCounter() {
+            const key = `mtn_counter_${this.track?.slug || 'unknown'}`;
+            this.counter = simpan.get(key, 0);
+            this.target = 33; // default, bisa disesuaikan
+        },
+        incrementCounter() {
+            this.counter++;
+            simpan.set(`mtn_counter_${this.track?.slug || 'unknown'}`, this.counter);
+            if (navigator.vibrate) {
+                navigator.vibrate(this.counter >= this.target ? [80, 60, 80] : 12);
+            }
+        },
+        resetCounter() {
+            this.counter = 0;
+            simpan.set(`mtn_counter_${this.track?.slug || 'unknown'}`, 0);
+        },
+        // Queue
+        addToQueue() {
+            if (this.track) {
+                Alpine.store('queue').add(this.track);
+            }
+        },
+        removeFromQueue(slug) {
+            Alpine.store('queue').remove(slug);
         },
         fmt(seconds) {
             if (!seconds || !isFinite(seconds)) return '0:00';
