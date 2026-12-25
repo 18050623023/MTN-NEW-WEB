@@ -9,12 +9,25 @@ Alpine.store('darkMode', {
     toggle() {
         this.enabled = !this.enabled;
         simpan.set('mtn_dark_mode', this.enabled);
-        document.documentElement.classList.toggle('dark', this.enabled);
+        if (this.enabled) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
     },
     init() {
-        document.documentElement.classList.toggle('dark', this.enabled);
+        if (this.enabled) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
     }
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    Alpine.store('darkMode').init();
+});
+
 Alpine.effect(() => {
     const darkMode = Alpine.store('darkMode');
     darkMode.init();
