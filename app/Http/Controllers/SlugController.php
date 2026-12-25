@@ -61,7 +61,7 @@ class SlugController extends Controller
             'title' => $a->title,
             'src' => $a->audioLink(),
             'url' => $a->url(),
-            'audio_url' => $a->audio_url,
+            'audio_url' => $a->audioLink(),
         ]);
 
         $start = max(0, (int) $tracks->search(fn ($t) => $t['slug'] === $request->query('putar')));
