@@ -51,7 +51,7 @@
                 </div>
                 <div class="flex flex-wrap justify-center gap-2" x-show="track">
                     <a :href="track && track.url" class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Lirik & detail</a>
-                    <a :href="track && track.src" download class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Unduh MP3</a>
+                    <button type="button" x-on:click="downloadTrack" class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Unduh MP3</button>
                 </div>
 
                 {{-- Mode autoplay selector --}}
