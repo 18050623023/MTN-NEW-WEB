@@ -22,15 +22,22 @@ class DownloadController extends Controller
 
         $filename = $track->slug . '.mp3';
 
-        // Stream download (tidak load ke memory)
-        return response()->streamDownload(function () use ($audioUrl) {
-            $stream = fopen($audioUrl, 'r');
-            if ($stream) {
-                fpassthru($stream);
-                fclose($stream);
+        try {
+            // Download to temp file
+            $tempFile = tempnam(sys_get_temp_dir(), 'audio_');
+            Http::timeout(120)->sink($tempFile)->get($audioUrl);
+
+            if (!file_exists($tempFile) || filesize($tempFile) === 0) {
+                @unlink($tempFile);
+                return response()->json(['error' => 'Failed to download audio'], 500);
             }
-        }, $filename, [
-            'Content-Type' => 'audio/mpeg',
-        ]);
+
+            // Serve file and delete after
+            return response()->download($tempFile, $filename, [
+                'Content-Type' => 'audio/mpeg',
+            ])->deleteFileAfterSend(true);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Download failed: ' . $e->getMessage()], 500);
+        }
     }
 }
