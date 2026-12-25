@@ -388,8 +388,11 @@ document.addEventListener('alpine:init', () => {
             this.$refs.audio.currentTime = ((event.clientX - rect.left) / rect.width) * this.duration;
         },
         downloadTrack() {
-            if (!this.track?.id) return;
-            window.open(`/download/audio/${this.track.id}`, '_blank');
+            if (!this.track?.audio_url) return;
+            const audioUrl = this.track.audio_url.startsWith('http')
+                ? this.track.audio_url
+                : 'https://majelistasbihnusantara.com' + this.track.audio_url;
+            window.open(audioUrl, '_blank');
         },
         fmt(seconds) {
             if (!seconds || !isFinite(seconds)) return '0:00';
