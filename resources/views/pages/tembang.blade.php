@@ -42,6 +42,8 @@
                     <input type="range" min="0" max="1" step="0.05" x-model.number="volume" x-on:input="setVolume($event.target.value)" class="flex-1 h-1.5 rounded-full appearance-none cursor-pointer bg-[#285E4A] [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-emas" aria-label="Volume">
                     <svg class="size-5 text-krem/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                 </div>
+                
+                @include('partials.volume-normalizer')
                 <div class="flex items-center gap-5">
                     <button type="button" x-on:click="prev()" aria-label="Sebelumnya" class="flex size-11 items-center justify-center rounded-full hover:bg-krem/10">
                         @include('partials.icon', ['name' => 'prev', 'class' => 'size-6'])
@@ -56,7 +58,7 @@
                 </div>
                 <div class="flex flex-wrap justify-center gap-2" x-show="track">
                     <a :href="track && track.url" class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Lirik & detail</a>
-                    <button type="button" x-on:click="addToQueue" class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">+ Queue</button>
+                    <button type="button" x-on:click="showQueueModal" class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Queue <span x-text="queueCount" class="ml-1 rounded-full bg-hijau px-1.5 text-[10px] text-white"></span></button>
                     <button type="button" x-on:click="downloadTrack" class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Unduh MP3</button>
                 </div>
 
@@ -73,6 +75,8 @@
                     </button>
                 </div>
             </div>
+
+            @include('partials.queue-modal')
         </div>
 
         {{-- Daftar putar --}}
