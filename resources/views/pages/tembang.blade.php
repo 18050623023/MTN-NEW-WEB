@@ -55,13 +55,16 @@
                 </div>
 
                 {{-- Mode autoplay selector --}}
-                <div class="flex items-center justify-center gap-2">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-emas-muda">Autoplay:</span>
-                    <div role="group" aria-label="Mode autoplay" class="flex rounded-full border border-emas/55 bg-hijau-tua p-0.5">
-                        <button type="button" x-on:click="setMode('sequential')" :aria-pressed="autoplayMode === 'sequential'" class="h-8 rounded-full px-3 text-[12px] font-semibold" :class="autoplayMode === 'sequential' ? 'bg-emas text-hijau-tua' : 'text-emas hover:bg-krem/10'">Urut</button>
-                        <button type="button" x-on:click="setMode('shuffle')" :aria-pressed="autoplayMode === 'shuffle'" class="h-8 rounded-full px-3 text-[12px] font-semibold" :class="autoplayMode === 'shuffle' ? 'bg-emas text-hijau-tua' : 'text-emas hover:bg-krem/10'">Acak</button>
-                        <button type="button" x-on:click="setMode('repeat-one')" :aria-pressed="autoplayMode === 'repeat-one'" class="h-8 rounded-full px-3 text-[12px] font-semibold" :class="autoplayMode === 'repeat-one' ? 'bg-emas text-hijau-tua' : 'text-emas hover:bg-krem/10'">Ulangi</button>
-                    </div>
+                <div class="flex items-center justify-center gap-1.5">
+                    <button type="button" x-on:click="setMode('sequential')" :aria-label="autoplayMode === 'sequential' ? 'Urut (aktif)' : 'Urut'" class="flex size-9 items-center justify-center rounded-full text-krem" :class="autoplayMode === 'sequential' ? 'bg-emas' : 'bg-hijau-muda/50 hover:bg-hijau-muda/70'">
+                        @include('partials.icon', ['name' => 'sort', 'class' => 'size-5'])
+                    </button>
+                    <button type="button" x-on:click="setMode('shuffle')" :aria-label="autoplayMode === 'shuffle' ? 'Acak (aktif)' : 'Acak'" class="flex size-9 items-center justify-center rounded-full text-krem" :class="autoplayMode === 'shuffle' ? 'bg-emas' : 'bg-hijau-muda/50 hover:bg-hijau-muda/70'">
+                        @include('partials.icon', ['name' => 'shuffle', 'class' => 'size-5'])
+                    </button>
+                    <button type="button" x-on:click="setMode('repeat-one')" :aria-label="autoplayMode === 'repeat-one' ? 'Ulangi (aktif)' : 'Ulangi'" class="flex size-9 items-center justify-center rounded-full text-krem" :class="autoplayMode === 'repeat-one' ? 'bg-emas' : 'bg-hijau-muda/50 hover:bg-hijau-muda/70'">
+                        @include('partials.icon', ['name' => 'repeat-one', 'class' => 'size-5'])
+                    </button>
                 </div>
             </div>
         </div>
