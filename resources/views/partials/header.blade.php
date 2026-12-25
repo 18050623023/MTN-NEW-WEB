@@ -35,7 +35,7 @@
         </nav>
 
         <div class="flex shrink-0 items-center gap-2">
-            <button type="button" x-data="{ init() { this.store = Alpine.store('darkMode') } }" @click="store.toggle()" aria-label="Toggle dark mode" @class([
+            <button type="button" x-data @click="$store.darkMode.toggle()" aria-label="Toggle dark mode" @class([
                 'flex size-11 items-center justify-center rounded-full border',
                 'border-hijau bg-hijau text-white' => request()->routeIs('search'),
                 'border-garis bg-white text-tinta hover:border-hijau' => ! request()->routeIs('search'),
