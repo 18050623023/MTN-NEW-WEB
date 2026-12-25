@@ -37,11 +37,6 @@
                     </div>
                     <div class="flex justify-between text-xs text-abu-muda"><span x-text="fmt(current)">0:00</span><span x-text="fmt(duration)">0:00</span></div>
                 </div>
-                <div class="flex w-full items-center gap-3">
-                    <svg class="size-5 text-krem/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path></svg>
-                    <input type="range" min="0" max="1" step="0.05" x-model.number="volume" x-on:input="setVolume($event.target.value)" class="flex-1 h-1.5 rounded-full appearance-none cursor-pointer bg-[#285E4A] [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-emas" aria-label="Volume">
-                    <svg class="size-5 text-krem/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                </div>
                 <div class="flex items-center gap-5">
                     <button type="button" x-on:click="prev()" aria-label="Sebelumnya" class="flex size-11 items-center justify-center rounded-full hover:bg-krem/10">
                         @include('partials.icon', ['name' => 'prev', 'class' => 'size-6'])
