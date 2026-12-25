@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Amalan;
 use App\Models\Category;
+use App\Models\Piwulang;
 use Illuminate\Http\Request;
 
 /**
@@ -29,6 +30,10 @@ class SlugController extends Controller
                 : $this->category($category);
         }
 
+        if ($piwulang = Piwulang::query()->published()->where('slug', $path)->first()) {
+            return $this->piwulang($request, $piwulang);
+        }
+
         if ($amalan = Amalan::query()->published()->where('slug', $path)->first()) {
             return $this->amalan($request, $amalan);
         }
@@ -48,6 +53,24 @@ class SlugController extends Controller
             'category' => $category,
             'amalans' => $amalans,
             'activeCategory' => $category->slug,
+        ]);
+    }
+
+    protected function piwulang(Request $request, Piwulang $piwulang)
+    {
+        $piwulang->load(['category', 'lines']);
+
+        $siblings = Piwulang::query()->published()
+            ->ordered()->get(['id', 'title', 'slug', 'subtitle', 'category_id']);
+
+        $index = $siblings->search(fn ($a) => $a->id === $piwulang->id);
+
+        return view('pages.piwulang', [
+            'piwulang' => $piwulang,
+            'previous' => $index > 0 ? $siblings[$index - 1] : null,
+            'next' => $index !== false && $index < $siblings->count() - 1 ? $siblings[$index + 1] : null,
+            'others' => $siblings->reject(fn ($a) => $a->id === $piwulang->id)->take(5),
+            'activeCategory' => 'piwulang',
         ]);
     }
 
