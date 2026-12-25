@@ -480,13 +480,6 @@ document.addEventListener('alpine:init', () => {
             const rect = event.currentTarget.getBoundingClientRect();
             this.$refs.audio.currentTime = ((event.clientX - rect.left) / rect.width) * this.duration;
         },
-        downloadTrack() {
-            if (!this.track?.audio_url) return;
-            const audioUrl = this.track.audio_url.startsWith('http')
-                ? this.track.audio_url
-                : 'https://majelistasbihnusantara.com' + this.track.audio_url;
-            window.open(audioUrl, '_blank');
-        },
         // Volume control dengan normalization per track
         getVolume() {
             const track = this.track;

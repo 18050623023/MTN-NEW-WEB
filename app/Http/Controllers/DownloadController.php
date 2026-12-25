@@ -20,7 +20,7 @@ class DownloadController extends Controller
             ? $track->audio_url
             : 'https://majelistasbihnusantara.com' . $track->audio_url;
 
-        // Redirect to direct URL (bypass proxy, works with cross-origin)
+        // Open in new tab (user clicks, no CORS issue)
         return redirect($audioUrl);
     }
 }
