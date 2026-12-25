@@ -23,9 +23,9 @@ class DownloadController extends Controller
         $filename = $track->slug . '.mp3';
 
         try {
-            // Download to temp file
+            // Download to temp file (longer timeout for large files)
             $tempFile = tempnam(sys_get_temp_dir(), 'audio_');
-            Http::timeout(120)->sink($tempFile)->get($audioUrl);
+            Http::timeout(180)->maxBodySize(1024 * 1024 * 20)->sink($tempFile)->get($audioUrl);
 
             if (!file_exists($tempFile) || filesize($tempFile) === 0) {
                 @unlink($tempFile);
