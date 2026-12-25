@@ -510,6 +510,11 @@ document.addEventListener('alpine:init', () => {
             this.counter = 0;
             simpan.set(`mtn_counter_${this.track?.slug || 'unknown'}`, 0);
         },
+        // Download audio (open in same tab)
+        downloadTrack() {
+            if (!this.track || !this.track.id) return;
+            window.location.href = `/download/audio/${this.track.id}`;
+        },
         // Queue
         addToQueue() {
             if (this.track) {
