@@ -3,13 +3,13 @@
  * sehingga tetap bisa dibaca saat tidak ada sinyal.
  * Halaman admin, audio, dan file besar tidak disimpan.
  */
-const CACHE = 'mtn-v4';
+const CACHE = 'mtn-v5';
 const OFFLINE_PAGE = '/offline.html';
 
 const ASSETS = [
     OFFLINE_PAGE,
-    '/build/assets/app-X-yVXMY1.css',
-    '/build/assets/app-XyaIljo5.js',
+    '/build/assets/app-5LNUZATW.css',
+    '/build/assets/app-BVGMzyni.js',
     '/build/assets/kitab-Bz4gHwgF.js',
     '/build/assets/mushaf-Do0HNTVt.js',
     '/build/assets/pdf-B-IcRIA2.js',
