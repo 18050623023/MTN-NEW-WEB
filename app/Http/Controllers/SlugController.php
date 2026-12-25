@@ -56,6 +56,7 @@ class SlugController extends Controller
         $amalans = $category->publishedAmalans()->withCount('lines')->get();
 
         $tracks = $amalans->filter(fn (Amalan $a) => $a->hasAudio())->values()->map(fn (Amalan $a) => [
+            'id' => $a->id,
             'slug' => $a->slug,
             'title' => $a->title,
             'src' => $a->audioLink(),

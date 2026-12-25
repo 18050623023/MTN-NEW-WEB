@@ -45,6 +45,11 @@ Route::get('/install', InstallController::class)->name('install');
 Route::get('/adzan-sekarang', [PrayerTimeController::class, 'now'])->name('adzan.now');
 
 /*
+| Download proxy (bypass CORS)
+*/
+Route::get('/download/audio/{id}', [DownloadController::class, 'audio'])->name('download.audio');
+
+/*
 | Admin routes (database import/export)
 */
 Route::get('/admin/import-db', [DatabaseController::class, 'importForm'])->name('admin.import-db.form');

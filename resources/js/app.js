@@ -388,9 +388,10 @@ document.addEventListener('alpine:init', () => {
             this.$refs.audio.currentTime = ((event.clientX - rect.left) / rect.width) * this.duration;
         },
         async downloadTrack() {
-            if (!this.track?.src) return;
+            if (!this.track?.id) return;
             try {
-                const res = await fetch(this.track.src);
+                const res = await fetch(`/download/audio/${this.track.id}`);
+                if (!res.ok) throw new Error('Download failed');
                 const blob = await res.blob();
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
