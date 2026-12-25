@@ -3,36 +3,6 @@ import { balikLembar, hp, layarPenuh, simpan } from './bersama.js';
 import './quran.js';
 import './reminder.js';
 
-// Dark mode store
-Alpine.store('darkMode', {
-    enabled: simpan.get('mtn_dark_mode', false),
-    toggle() {
-        this.enabled = !this.enabled;
-        simpan.set('mtn_dark_mode', this.enabled);
-        if (this.enabled) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    },
-    init() {
-        if (this.enabled) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    }
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-    Alpine.store('darkMode').init();
-});
-
-Alpine.effect(() => {
-    const darkMode = Alpine.store('darkMode');
-    darkMode.init();
-});
-
 // Queue store (local only)
 Alpine.store('queue', {
     items: simpan.get('mtn_queue', []),
@@ -346,8 +316,8 @@ document.addEventListener('alpine:init', () => {
             init() {
                 this.listenFull();
             },
-            setZoom() {},
-            observe() {},
+            setZoom() { },
+            observe() { },
             buka(i) {
                 this.i = i;
                 this.show();
@@ -428,7 +398,7 @@ document.addEventListener('alpine:init', () => {
         },
         onEnded() {
             if (this.autoplayMode === 'repeat-one') {
-                this.$refs.audio.play().catch(() => {});
+                this.$refs.audio.play().catch(() => { });
             } else {
                 this.next(true);
             }
@@ -443,7 +413,7 @@ document.addEventListener('alpine:init', () => {
             // Set volume dari store per track
             const vol = this.getVolume();
             a.volume = vol;
-            if (autoplay) a.play().catch(() => {});
+            if (autoplay) a.play().catch(() => { });
             this.initCounter();
         },
         pick(index) {
@@ -452,7 +422,7 @@ document.addEventListener('alpine:init', () => {
         toggle() {
             const a = this.$refs.audio;
             if (!a.src && this.track) a.src = this.track.src;
-            a.paused ? a.play().catch(() => {}) : a.pause();
+            a.paused ? a.play().catch(() => { }) : a.pause();
         },
         next(auto = false) {
             if (this.autoplayMode === 'shuffle') {
@@ -547,21 +517,21 @@ document.addEventListener('alpine:init', () => {
             { name: 'Petang', start: 15, startMin: 30, end: 16, endMin: 0 },
         ],
         checkInterval: null,
-        
+
         async init() {
             console.log('Reminder init, enabled:', this.enabled);
             if (this.enabled) {
                 this.start();
             }
         },
-        
+
         start() {
             if (this.checkInterval) return;
             console.log('Reminder started');
             this.checkInterval = setInterval(() => this.check(), 60000);
             this.check();
         },
-        
+
         stop() {
             if (this.checkInterval) {
                 clearInterval(this.checkInterval);
@@ -569,23 +539,23 @@ document.addEventListener('alpine:init', () => {
             }
             console.log('Reminder stopped');
         },
-        
+
         check() {
             const now = new Date();
             const hours = now.getHours();
             const minutes = now.getMinutes();
-            
+
             for (const schedule of this.schedules) {
                 const startTime = schedule.start * 60 + schedule.startMin;
                 const endTime = schedule.end * 60 + schedule.endMin;
                 const currentTime = hours * 60 + minutes;
-                
+
                 if (currentTime >= startTime && currentTime < endTime) {
                     this.notify(schedule);
                 }
             }
         },
-        
+
         notify(schedule) {
             console.log('Notify:', schedule.name);
             if ('Notification' in window && Notification.permission === 'granted') {
@@ -596,19 +566,19 @@ document.addEventListener('alpine:init', () => {
                     requireInteraction: true,
                 });
             }
-            
+
             if (navigator.vibrate) {
                 navigator.vibrate([200, 100, 200, 100, 200]);
             }
         },
-        
+
         async toggle() {
             console.log('Toggle called, enabled before:', this.enabled);
-            
+
             this.enabled = !this.enabled;
             localStorage.setItem('mtn_reminder_enabled', this.enabled);
             console.log('Toggle enabled after:', this.enabled);
-            
+
             if (this.enabled) {
                 this.start();
             } else {
@@ -647,9 +617,9 @@ Alpine.start();
 fetch('/live/status')
     .then((jawab) => jawab.json())
     .then(({ live }) => document.querySelectorAll('[data-titik-live]').forEach((titik) => (titik.hidden = !live)))
-    .catch(() => {});
+    .catch(() => { });
 
 /* Simpan halaman yang pernah dibuka agar tetap bisa dibaca tanpa sinyal. */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));
 }

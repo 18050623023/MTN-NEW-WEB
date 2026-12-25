@@ -51,16 +51,4 @@
             </div>
         @endif
     </section>
-
-    <section class="mx-auto max-w-6xl px-4 pb-16 md:px-8 md:pb-20">
-        <div class="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-pasir px-6 py-6 md:px-7">
-            <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-1">
-                <span class="text-[17px] font-bold">Belum menemukan amalan yang dicari?</span>
-                <span class="text-[15px] leading-relaxed text-[#4A4636]">Himpunan amalan Sang Sakaguru masih terus dikumpulkan dan dilengkapi. Mohon doanya, dan kabari pengurus lewat Telegram.</span>
-            </div>
-            @if (filled($site['telegram_url']))
-                <a href="{{ $site['telegram_url'] }}" target="_blank" rel="noopener" class="flex h-12 items-center rounded-full bg-hijau px-5 text-[15px] font-semibold text-white hover:bg-hijau-tua">Hubungi lewat Telegram</a>
-            @endif
-        </div>
-    </section>
 @endsection

@@ -31,7 +31,11 @@ class SiteComposer
 
         try {
             return static::$categories = Schema::hasTable('categories')
-                ? Category::query()->ordered()->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])->get()
+                ? Category::query()
+                    ->ordered()
+                    ->whereNotIn('slug', ['yasin-tahlil', 'piwulang-guru'])
+                    ->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])
+                    ->get()
                 : collect();
         } catch (Throwable) {
             return static::$categories = collect();
