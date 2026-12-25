@@ -98,6 +98,49 @@
         </div>
     </section>
 
+    {{-- Piwulang Guru --}}
+    <section class="mx-auto max-w-6xl px-4 pb-12 pt-6 md:px-8 md:pb-20">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+                <span class="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-emas-tua">@include('ornamen.kawung') Piwulang Guru</span>
+                <h2 class="font-judul text-3xl md:text-4xl">Kumpulan piwulang dari Sang Sakaguru</h2>
+            </div>
+            <p class="max-w-md text-base leading-relaxed text-abu">Materi pengajaran dan nasihat spiritual dari Sang Sakaguru.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+            @php
+                $piwulangGuru = [
+                    ['title' => 'Piwulang 1: Keutamaan Ilmu', 'category' => 'Piwulang', 'type' => 'Teks Arab · latin · arti', 'url' => '#', 'icon' => 'book-open'],
+                    ['title' => 'Piwulang 2: Adab Belajar', 'category' => 'Piwulang', 'type' => 'Teks Arab · latin · arti', 'url' => '#', 'icon' => 'book-open'],
+                    ['title' => 'Piwulang 3: Adab Mengajar', 'category' => 'Piwulang', 'type' => 'Teks Arab · latin · arti', 'url' => '#', 'icon' => 'book-open'],
+                    ['title' => 'Piwulang 4: Tazkiyatun Nafs', 'category' => 'Piwulang', 'type' => 'Teks Arab · latin · arti', 'url' => '#', 'icon' => 'book-open'],
+                ];
+            @endphp
+            @foreach ($piwulangGuru as $item)
+                <a href="{{ $item['url'] }}" class="batik-pojok group flex min-w-0 flex-col gap-3 rounded-2xl border border-emas/40 bg-white p-4 text-tinta hover:border-emas md:gap-4 md:rounded-[20px] md:p-7">
+                    <div class="flex items-center justify-between">
+                        <span class="flex size-11 items-center justify-center rounded-xl bg-mint text-hijau md:size-13">
+                            @include('partials.icon', ['name' => $item['icon'], 'class' => 'size-6'])
+                        </span>
+                        <span class="hidden text-[13px] font-semibold text-abu md:inline">
+                            {{ $item['category'] }}
+                        </span>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                        <h3 class="font-judul text-lg md:text-[26px]">{{ $item['title'] }}</h3>
+                        <span class="text-[13px] text-abu md:hidden">{{ $item['category'] }}</span>
+                    </div>
+                    <ul class="hidden flex-col gap-2 text-[15px] text-[#3B4A43] md:flex">
+                        <li class="truncate">{{ $item['type'] }}</li>
+                    </ul>
+                    <span class="mt-auto hidden text-[15px] font-semibold text-hijau md:inline">
+                        Baca piwulang →
+                    </span>
+                </a>
+            @endforeach
+        </div>
+    </section>
+
     {{-- Amalan bulan ini --}}
     <section class="mx-auto max-w-6xl px-4 pb-4 pt-6 md:px-8 md:pb-10">
         <div @class(['batik flex flex-col gap-5 rounded-3xl bg-pasir p-6 md:p-10', 'laptop:grid laptop:grid-cols-2 laptop:items-start laptop:gap-12' => $hariBesar->isNotEmpty()]) style="--batik: #7A4A25; --batik-kuat: .1">
