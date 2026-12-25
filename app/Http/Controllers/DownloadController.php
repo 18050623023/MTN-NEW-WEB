@@ -15,8 +15,13 @@ class DownloadController extends Controller
             return response()->json(['error' => 'Audio not found'], 404);
         }
 
+        // Construct full URL
+        $audioUrl = str_starts_with($track->audio_url, 'http')
+            ? $track->audio_url
+            : 'https://majelistasbihnusantara.com' . $track->audio_url;
+
         // Fetch remote file
-        $response = Http::timeout(60)->get($track->audio_url);
+        $response = Http::timeout(60)->get($audioUrl);
 
         if (!$response->successful()) {
             return response()->json(['error' => 'Failed to fetch audio'], 500);
