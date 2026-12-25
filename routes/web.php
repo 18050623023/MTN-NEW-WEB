@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\DatabaseController;
+use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\DzikurKalenderController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
