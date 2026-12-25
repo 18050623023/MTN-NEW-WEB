@@ -387,23 +387,9 @@ document.addEventListener('alpine:init', () => {
             const rect = event.currentTarget.getBoundingClientRect();
             this.$refs.audio.currentTime = ((event.clientX - rect.left) / rect.width) * this.duration;
         },
-        async downloadTrack() {
+        downloadTrack() {
             if (!this.track?.id) return;
-            try {
-                const res = await fetch(`/download/audio/${this.track.id}`);
-                if (!res.ok) throw new Error('Download failed');
-                const blob = await res.blob();
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = this.track.title ? `${this.track.title}.mp3` : 'download.mp3';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            } catch (e) {
-                console.error('Download failed:', e);
-            }
+            window.open(`/download/audio/${this.track.id}`, '_blank');
         },
         fmt(seconds) {
             if (!seconds || !isFinite(seconds)) return '0:00';
