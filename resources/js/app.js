@@ -298,6 +298,7 @@ document.addEventListener('alpine:init', () => {
         current: 0,
         duration: 0,
         loading: false,
+        autoplayMode: 'sequential', // 'sequential' | 'shuffle' | 'repeat-one'
 
         get track() {
             return this.tracks[this.i] || null;
@@ -316,8 +317,15 @@ document.addEventListener('alpine:init', () => {
             a.addEventListener('pause', () => (this.playing = false));
             a.addEventListener('waiting', () => (this.loading = true));
             a.addEventListener('playing', () => (this.loading = false));
-            a.addEventListener('ended', () => this.next(true));
+            a.addEventListener('ended', () => this.onEnded());
             if (this.track) a.src = this.track.src;
+        },
+        onEnded() {
+            if (this.autoplayMode === 'repeat-one') {
+                this.$refs.audio.play().catch(() => {});
+            } else {
+                this.next(true);
+            }
         },
         load(index, autoplay = true) {
             if (!this.tracks[index]) return;
@@ -337,11 +345,42 @@ document.addEventListener('alpine:init', () => {
             a.paused ? a.play().catch(() => {}) : a.pause();
         },
         next(auto = false) {
-            if (this.i < this.tracks.length - 1) this.load(this.i + 1);
-            else if (!auto) this.load(0);
+            if (this.autoplayMode === 'shuffle') {
+                // Random next track, exclude current
+                const nextIndex = this.randomNext();
+                this.load(nextIndex);
+            } else {
+                // Sequential
+                if (this.i < this.tracks.length - 1) this.load(this.i + 1);
+                else if (!auto) this.load(0);
+            }
         },
         prev() {
-            this.load(this.i > 0 ? this.i - 1 : this.tracks.length - 1);
+            if (this.autoplayMode === 'shuffle') {
+                const prevIndex = this.randomPrev();
+                this.load(prevIndex);
+            } else {
+                this.load(this.i > 0 ? this.i - 1 : this.tracks.length - 1);
+            }
+        },
+        randomNext() {
+            if (this.tracks.length <= 1) return this.i;
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * this.tracks.length);
+            } while (idx === this.i);
+            return idx;
+        },
+        randomPrev() {
+            if (this.tracks.length <= 1) return this.i;
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * this.tracks.length);
+            } while (idx === this.i);
+            return idx;
+        },
+        setMode(mode) {
+            this.autoplayMode = mode;
         },
         seek(event) {
             if (!this.duration) return;
