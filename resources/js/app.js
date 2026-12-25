@@ -3,19 +3,6 @@ import { balikLembar, hp, layarPenuh, simpan } from './bersama.js';
 import './quran.js';
 import './reminder.js';
 
-// Dark mode store
-Alpine.store('darkMode', {
-    enabled: simpan.get('mtn_dark_mode', false),
-    toggle() {
-        this.enabled = !this.enabled;
-        simpan.set('mtn_dark_mode', this.enabled);
-        document.documentElement.classList.toggle('dark', this.enabled);
-    },
-    init() {
-        document.documentElement.classList.toggle('dark', this.enabled);
-    }
-});
-
 // Queue store (local only)
 Alpine.store('queue', {
     items: simpan.get('mtn_queue', []),
