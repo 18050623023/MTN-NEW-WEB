@@ -39,7 +39,6 @@
     @stack('scripts')
     @if (!app()->environment('local'))
     @vite('resources/js/app.js')
-    @endif
     <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -49,5 +48,6 @@
         });
     }
     </script>
+    @endif
 </body>
 </html>
