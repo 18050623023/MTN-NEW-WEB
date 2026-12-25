@@ -15,6 +15,10 @@ Alpine.store('darkMode', {
         document.documentElement.classList.toggle('dark', this.enabled);
     }
 });
+Alpine.effect(() => {
+    const darkMode = Alpine.store('darkMode');
+    darkMode.init();
+});
 
 // Queue store (local only)
 Alpine.store('queue', {
@@ -514,24 +518,6 @@ document.addEventListener('alpine:init', () => {
         downloadTrack() {
             if (!this.track || !this.track.id) return;
             window.location.href = `/download/audio/${this.track.id}`;
-        },
-        showQueueModal() {
-            const modal = document.querySelector('[x-data="queueModal"]');
-            if (modal) {
-                Alpine.$data(modal).open = true;
-            }
-        },
-        // Queue
-        addToQueue() {
-            if (this.track) {
-                Alpine.store('queue').add(this.track);
-            }
-        },
-        removeFromQueue(slug) {
-            Alpine.store('queue').remove(slug);
-        },
-        get queueCount() {
-            return Alpine.store('queue').items.length;
         },
         fmt(seconds) {
             if (!seconds || !isFinite(seconds)) return '0:00';
