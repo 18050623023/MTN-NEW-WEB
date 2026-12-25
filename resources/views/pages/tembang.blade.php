@@ -53,6 +53,16 @@
                     <a :href="track && track.url" class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Lirik & detail</a>
                     <a :href="track && track.src" download class="flex h-10 items-center rounded-full border border-krem/35 px-4 text-[13px] font-semibold hover:bg-krem/10">Unduh MP3</a>
                 </div>
+
+                {{-- Mode autoplay selector --}}
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-emas-muda">Autoplay:</span>
+                    <div role="group" aria-label="Mode autoplay" class="flex rounded-full border border-emas/55 bg-hijau-tua p-0.5">
+                        <button type="button" x-on:click="setMode('sequential')" :aria-pressed="autoplayMode === 'sequential'" class="h-8 rounded-full px-3 text-[12px] font-semibold" :class="autoplayMode === 'sequential' ? 'bg-emas text-hijau-tua' : 'text-emas hover:bg-krem/10'">Urut</button>
+                        <button type="button" x-on:click="setMode('shuffle')" :aria-pressed="autoplayMode === 'shuffle'" class="h-8 rounded-full px-3 text-[12px] font-semibold" :class="autoplayMode === 'shuffle' ? 'bg-emas text-hijau-tua' : 'text-emas hover:bg-krem/10'">Acak</button>
+                        <button type="button" x-on:click="setMode('repeat-one')" :aria-pressed="autoplayMode === 'repeat-one'" class="h-8 rounded-full px-3 text-[12px] font-semibold" :class="autoplayMode === 'repeat-one' ? 'bg-emas text-hijau-tua' : 'text-emas hover:bg-krem/10'">Ulangi</button>
+                    </div>
+                </div>
             </div>
         </div>
 
