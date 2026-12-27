@@ -32,7 +32,13 @@ class SiteComposer
         try {
             return static::$categories = Schema::hasTable('categories')
                 ? Category::query()
-                    ->whereNotIn('slug', ['piwulang-guru', 'yasin-tahlil'])
+                    ->where(function ($q) {
+                        if (Schema::hasColumn('categories', 'is_navbar')) {
+                            $q->where('is_navbar', 1);
+                        } else {
+                            $q->whereNotIn('slug', ['piwulang-guru', 'yasin-tahlil']);
+                        }
+                    })
                     ->orderBy('sort_order')->orderBy('id')
                     ->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])
                     ->get()
