@@ -17,6 +17,14 @@ use App\Http\Controllers\SlugController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
+Route::get('/clear-cache', function () {
+    \Artisan::call('cache:clear');
+    \Artisan::call('config:clear');
+    \Artisan::call('view:clear');
+    \Artisan::call('route:clear');
+    return 'Cache cleared';
+})->name('clear.cache');
+
 Route::get('/', HomeController::class)->name('home');
 Route::get('/cari', SearchController::class)->name('search');
 Route::view('/tersimpan', 'pages.saved')->name('saved');
