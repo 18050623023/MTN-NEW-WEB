@@ -70,6 +70,9 @@ class CategoryResource extends Resource
                     ->label('Urutan')
                     ->numeric()
                     ->default(0),
+                Forms\Components\Toggle::make('is_navbar')
+                    ->label('Tampil di navbar')
+                    ->default(true),
             ]),
         ]);
     }
