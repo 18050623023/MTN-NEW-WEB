@@ -11,18 +11,9 @@
                     <a href="{{ route('home') }}" class="hover:text-krem">Beranda</a><span aria-hidden="true">/</span><a href="{{ route('category', 'piwulang-guru') }}" class="hover:text-krem">Piwulang Guru</a><span aria-hidden="true">/</span><span class="text-krem">{{ $piwulang->title }}</span>
                 </nav>
                 <h1 class="font-judul text-4xl leading-none md:text-[52px]">{{ $piwulang->title }}</h1>
-                @if ($piwulang->subtitle)
-                    <p class="max-w-xl text-base leading-relaxed text-abu-muda md:text-[17px]">{{ $piwulang->subtitle }}</p>
-                @endif
                 @if ($piwulang->description)
                     <p class="max-w-xl text-base leading-relaxed text-abu-muda md:text-[17px]">{{ $piwulang->description }}</p>
                 @endif
-                <div class="flex flex-wrap gap-2">
-                    <span class="self-start rounded-full border border-emas/55 px-3.5 py-1.5 text-[13px] font-bold text-emas-muda">Audio</span>
-                    @if ($piwulang->narrator)
-                        <span class="self-start rounded-full border border-emas/55 px-3.5 py-1.5 text-[13px] font-bold text-emas-muda">{{ $piwulang->narrator }}</span>
-                    @endif
-                </div>
             </div>
         </div>
     </section>
@@ -30,23 +21,17 @@
     @include('partials.category-tabs', ['current' => 'piwulang'])
 
     <section class="mx-auto max-w-6xl px-4 pb-12 pt-6 md:px-8">
-        @if ($piwulang->audio_url)
+        @if ($piwulang->hasPdf())
             <div class="rounded-2xl bg-white p-6 shadow-sm">
-                <h2 class="mb-4 font-judul text-2xl text-tinta">Putar Audio</h2>
-                <audio controls class="w-full" preload="metadata">
-                    <source src="{{ $piwulang->audio_url }}" type="audio/mpeg">
-                    Browser Anda tidak mendukung audio player.
-                </audio>
-                <div class="mt-4 text-sm text-abu">
-                    @if ($piwulang->duration)
-                        <span class="mr-4">Durasi: {{ $piwulang->duration }} menit</span>
-                    @endif
-                    <span>Narasi: {{ $piwulang->narrator ?? 'Tidak diketahui' }}</span>
-                </div>
+                <h2 class="mb-4 font-judul text-2xl text-tinta">Baca Piwulang</h2>
+                <a href="{{ $piwulang->pdfLink() }}" target="_blank" class="inline-flex items-center gap-2 rounded-xl bg-mint px-5 py-3 font-semibold text-hijau hover:bg-hijau hover:text-white">
+                    @include('partials.icon', ['name' => 'book', 'class' => 'size-5'])
+                    Buka PDF
+                </a>
             </div>
         @else
             <div class="rounded-2xl bg-white p-8 text-center shadow-sm">
-                <p class="text-abu">Audio belum tersedia.</p>
+                <p class="text-abu">Isi piwulang belum tersedia.</p>
                 <p class="mt-2 text-sm text-abu">Segera hadir.</p>
             </div>
         @endif
@@ -62,15 +47,12 @@
                     <a href="{{ $item->url() }}" class="group flex min-w-0 items-center gap-3.5 rounded-2xl border border-garis bg-white p-3.5 text-tinta hover:border-hijau sm:flex-col sm:items-stretch sm:gap-3.5 sm:rounded-[20px] sm:p-6">
                         <div class="flex items-center justify-between gap-3">
                             <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-mint text-[15px] font-bold text-hijau">{{ $loop->iteration }}</span>
-                            <span class="hidden rounded-full bg-pasir px-3 py-1 text-xs font-bold text-emas-tua sm:inline">Audio</span>
+                            <span class="hidden rounded-full bg-pasir px-3 py-1 text-xs font-bold text-emas-tua sm:inline">PDF</span>
                         </div>
                         <div class="flex min-w-0 flex-1 flex-col gap-1 sm:gap-2">
                             <span class="font-semibold leading-snug sm:font-judul sm:text-[23px] sm:leading-[1.1]">{{ $item->title }}</span>
-                            @if ($item->subtitle)
-                                <span class="text-sm text-abu">{{ $item->subtitle }}</span>
-                            @endif
                         </div>
-                        <span class="hidden border-t border-[#EFEADF] pt-3 text-[15px] font-semibold text-hijau sm:mt-auto sm:block">Dengarkan →</span>
+                        <span class="hidden border-t border-[#EFEADF] pt-3 text-[15px] font-semibold text-hijau sm:mt-auto sm:block">Baca →</span>
                         <span class="text-abu sm:hidden">@include('partials.icon', ['name' => 'chevron-right', 'class' => 'size-5', 'stroke' => 2])</span>
                     </a>
                 @endforeach

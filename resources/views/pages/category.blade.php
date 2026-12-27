@@ -32,14 +32,14 @@
                 <div class="rounded-2xl bg-white p-10 text-center shadow-sm">
                     <div class="mb-4 flex justify-center">
                         <div class="flex size-16 items-center justify-center rounded-full bg-mint text-hijau">
-                            @include('partials.icon', ['name' => 'headphones', 'class' => 'size-8'])
+                            @include('partials.icon', ['name' => 'book', 'class' => 'size-8'])
                         </div>
                     </div>
                     <h2 class="mb-2 font-judul text-2xl text-tinta">Piwulang Guru</h2>
                     <p class="mb-6 max-w-md text-base text-abu">Kumpulan ceramah dan nasihat dari Guru kita.</p>
                     <div class="rounded-xl bg-emas/10 p-4 text-[15px] text-emas-tua">
                         <p class="font-medium">Segera Hadir</p>
-                        <p class="mt-1 text-sm font-normal opacity-90">Audio piwulang sedang dipersiapkan.</p>
+                        <p class="mt-1 text-sm font-normal opacity-90">PDF piwulang sedang dipersiapkan.</p>
                     </div>
                 </div>
             @else
