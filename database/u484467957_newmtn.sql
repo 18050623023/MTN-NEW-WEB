@@ -271,7 +271,8 @@ INSERT INTO `categories` (`id`, `name`, `slug`, `type`, `icon`, `description`, `
 (1, 'Wirid', 'wirid', 'teks', 'book', 'Wirid dan dzikir warisan Sang Sakaguru, disusun agar mudah dibaca dan diamalkan dengan istikomah.', 1, '2026-12-14 00:49:59', '2026-12-14 00:49:59'),
 (2, 'Sholawat', 'sholawat', 'teks', 'moon-circle', 'Kumpulan sholawat yang diamalkan keluarga besar jamaah Majelis Tasbih Nusantara.', 2, '2026-12-14 00:49:59', '2026-12-14 00:49:59'),
 (3, 'Doa', 'doa', 'teks', 'hands', 'Doa-doa amalan, sebagian untuk bulan dan waktu tertentu dalam kalender Hijriah.', 3, '2026-12-14 00:49:59', '2026-12-14 00:49:59'),
-(4, 'Tembang Dzikir', 'tembang-dzikir', 'audio', 'headphones', 'Tembang dzikir dan sholawat dalam bentuk audio. Dengarkan sambil mengikuti liriknya.', 4, '2026-12-14 00:49:59', '2026-12-14 00:49:59');
+(4, 'Tembang Dzikir', 'tembang-dzikir', 'audio', 'headphones', 'Tembang dzikir dan sholawat dalam bentuk audio. Dengarkan sambil mengikuti liriknya.', 4, '2026-12-14 00:49:59', '2026-12-14 00:49:59'),
+(5, 'Piwulang Guru', 'piwulang-guru', 'audio', 'headphones', 'Kumpulan ceramah dan nasihat dari Guru kita.', 5, '2026-12-14 00:49:59', '2026-12-14 00:49:59');
 
 -- --------------------------------------------------------
 
