@@ -19,11 +19,12 @@ class SiteComposer
     public function compose(View $view): void
     {
         $view->with('site', Setting::allAsArray());
-        $view->with('navCategories', $this->categories());
+        $view->with('navCategories', $this->navCategories());
+        $view->with('categoryTabs', $this->categoryTabs());
         $view->with('footerLocations', $this->locations());
     }
 
-    protected function categories(): Collection
+    protected function navCategories(): Collection
     {
         if (static::$categories !== null) {
             return static::$categories;
@@ -45,6 +46,21 @@ class SiteComposer
                 : collect();
         } catch (Throwable) {
             return static::$categories = collect();
+        }
+    }
+
+    protected function categoryTabs(): Collection
+    {
+        try {
+            return Schema::hasTable('categories')
+                ? Category::query()
+                    ->whereNotIn('slug', ['yasin-tahlil'])
+                    ->orderBy('sort_order')->orderBy('id')
+                    ->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])
+                    ->get()
+                : collect();
+        } catch (Throwable) {
+            return collect();
         }
     }
 
