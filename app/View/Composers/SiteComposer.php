@@ -54,7 +54,6 @@ class SiteComposer
         try {
             return Schema::hasTable('categories')
                 ? Category::query()
-                    ->whereNotIn('slug', ['yasin-tahlil'])
                     ->orderBy('sort_order')->orderBy('id')
                     ->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])
                     ->get()
