@@ -8,7 +8,7 @@
     "src": "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DAGWPm1f.css",
+    "file": "assets/app-BiASXWlO.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
