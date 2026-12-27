@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
-    protected $fillable = ['name', 'slug', 'type', 'icon', 'description', 'sort_order', 'nav_order', 'is_navbar'];
+    protected $fillable = ['name', 'slug', 'type', 'icon', 'description', 'sort_order'];
 
     public const ICONS = [
         'book' => 'Buku (wirid)',

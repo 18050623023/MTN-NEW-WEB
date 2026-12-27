@@ -67,17 +67,9 @@ class CategoryResource extends Resource
                     ->rows(3)
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('sort_order')
-                    ->label('Urutan (amalan)')
+                    ->label('Urutan')
                     ->numeric()
                     ->default(0),
-                Forms\Components\Toggle::make('is_navbar')
-                    ->label('Tampil di navbar')
-                    ->default(true),
-                Forms\Components\TextInput::make('nav_order')
-                    ->label('Urutan di navbar')
-                    ->numeric()
-                    ->default(0)
-                    ->hidden(fn (string $operation) => $operation === 'create' || $operation === 'edit' || ! $form->getRecord()),
             ]),
         ]);
     }
