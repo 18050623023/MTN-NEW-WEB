@@ -691,6 +691,34 @@ ALTER TABLE `amalan_lines`
 --
 ALTER TABLE `hari_besar`
   ADD CONSTRAINT `hari_besar_amalan_id_foreign` FOREIGN KEY (`amalan_id`) REFERENCES `amalans` (`id`) ON DELETE SET NULL;
+
+-- ============================================
+-- Table: piwulangs
+-- ============================================
+DROP TABLE IF EXISTS `piwulangs`;
+CREATE TABLE `piwulangs` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `description` text,
+  `audio_url` varchar(255) DEFAULT NULL,
+  `duration` int DEFAULT NULL,
+  `narrator` varchar(255) DEFAULT NULL,
+  `is_published` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `piwulangs_slug_unique` (`slug`),
+  KEY `piwulangs_is_published_index` (`is_published`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `piwulangs`
+  MODIFY `id` bigint unsigned NOT NULL AUTO_INCREMENT;
+
+-- Piwulang Guru category (jika belum ada di categories)
+-- Categories sudah ada di export, hanya verify saja
+-- UPDATE categories SET type='audio', icon='headphones' WHERE slug='piwulang-guru' AND type='teks';
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
