@@ -32,8 +32,8 @@ class SiteComposer
         try {
             return static::$categories = Schema::hasTable('categories')
                 ? Category::query()
-                    ->ordered()
-                    ->where('slug', '!=', 'yasin-tahlil')
+                    ->where('is_navbar', 1)
+                    ->orderBy('nav_order')->orderBy('sort_order')->orderBy('id')
                     ->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])
                     ->get()
                 : collect();
