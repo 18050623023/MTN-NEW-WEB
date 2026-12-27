@@ -33,7 +33,7 @@ class SiteComposer
             return static::$categories = Schema::hasTable('categories')
                 ? Category::query()
                     ->ordered()
-                    ->whereNotIn('slug', ['yasin-tahlil', 'piwulang-guru'])
+                    ->where('slug', '!=', 'yasin-tahlil')
                     ->withCount(['amalans' => fn ($q) => $q->where('is_published', true)])
                     ->get()
                 : collect();
