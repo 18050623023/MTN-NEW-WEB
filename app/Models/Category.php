@@ -18,6 +18,8 @@ class Category extends Model
         'hands' => 'Tangan berdoa (doa)',
         'moon' => 'Bulan sabit',
         'headphones' => 'Headphone (audio)',
+        'yasin' => 'Icon Yasin Tahlil',
+        'piwulang' => 'Icon Piwulang Guru',
     ];
 
     public function amalans(): HasMany
