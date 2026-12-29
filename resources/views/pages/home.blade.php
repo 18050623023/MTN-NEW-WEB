@@ -75,7 +75,11 @@
                 <a href="{{ $category->url() }}" class="batik-pojok group flex min-w-0 flex-col gap-3 rounded-2xl border border-emas/40 bg-white p-4 text-tinta hover:border-emas md:gap-4 md:rounded-[20px] md:p-7">
                     <div class="flex items-center justify-between">
                         <span class="flex size-11 items-center justify-center rounded-xl bg-mint text-hijau md:size-13">
-                            @include('partials.icon', ['name' => $category->icon, 'class' => 'size-6'])
+                            @if (in_array($category->icon, ['yasin', 'piwulang'], true))
+                                <img src="{{ asset('images/icon-'.$category->icon.'.jpg') }}" alt="" class="size-6 object-cover">
+                            @else
+                                @include('partials.icon', ['name' => $category->icon, 'class' => 'size-6'])
+                            @endif
                         </span>
                         <span class="hidden text-[13px] font-semibold text-abu md:inline">
                             {{ $category->amalans_count }} {{ $category->isAudio() ? 'audio' : 'amalan' }}
