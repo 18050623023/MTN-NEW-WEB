@@ -32,7 +32,11 @@
                 <div class="rounded-2xl bg-white p-10 text-center shadow-sm">
                     <div class="mb-4 flex justify-center">
                         <div class="flex size-16 items-center justify-center rounded-full bg-mint text-hijau">
-                            @include('partials.icon', ['name' => 'book', 'class' => 'size-8'])
+                            @if ($category->icon === 'piwulang')
+                                <img src="{{ asset('images/icon-piwulang.jpg') }}" alt="" class="size-8 object-cover">
+                            @else
+                                @include('partials.icon', ['name' => 'book', 'class' => 'size-8'])
+                            @endif
                         </div>
                     </div>
                     <h2 class="mb-2 font-judul text-2xl text-tinta">Piwulang Guru</h2>
